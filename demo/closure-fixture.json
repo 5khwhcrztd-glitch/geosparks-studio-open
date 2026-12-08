@@ -37,7 +37,7 @@
   "topic": {
     "taskId": "TOPIC-010",
     "title": "声音魔法师——声波频率对种子萌发与水培蔬菜生长的影响",
-    "price": 780,
+    "price": 0.01,
     "why": "家庭场地可独立完成，无需实验室或集体出行（I1）；允许阴性结果，不预设准确率（I10）"
   },
   "hintLadder": {
@@ -65,7 +65,7 @@
   "exports": ["comprehensive_eval", "software_copyright", "open_source", "competition"],
   "order": {
     "sku": "造物盒（演示）",
-    "amount": 780,
+    "amount": 0.01,
     "channel": "mock",
     "note": "付费状态由服务端 markOrderPaid 落库后回读；前端不得自判「已支付」（R2）"
   },

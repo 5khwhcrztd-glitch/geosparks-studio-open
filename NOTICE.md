@@ -29,13 +29,21 @@
   Unsplash License 允许商用且免署名，但若要公开发行，建议替换为你自己的 CDN 地址。
 - `src/demo/fixtures.ts` 里的演示视频与图片同样是公开外链，仅用于本地演示构建。
 
-## 四、第三方依赖
+## 四、定价与商业数据
+
+- 仓库中**不含真实定价**：`backend/config/pricing.js`、`topics.json`、前端 mock/演示数据里的金额
+  全部替换为占位值 `0.01` 元；原项目的市场调研锚点与定价推演注释已删除。
+- **分佣比例保留原样**（平台抽成 8%~20%、代理佣金 8%/15% 等），它们是结算规则的骨架。
+  若需隐藏，请自行修改 `pricing.js` 中的 `PLATFORM_FEE` 与 `AGENT_COMMISSION`。
+- 不含商业计划、定价评估、壁垒战略、招募线索、融资材料、内部评审报告与软著登记材料。
+
+## 五、第三方依赖
 
 运行时依赖均为宽松许可：Taro（MIT）、React（MIT）、Express（MIT）、pdfkit（MIT）、
 qrcode（MIT）、express-rate-limit（MIT）、node-cache（MIT）、serve-handler（MIT）。
 分发时保留各自 `node_modules` 内的 LICENSE 与版权声明即可。
 
-## 五、密钥与数据
+## 六、密钥与数据
 
 - 仓库中**不含任何真实密钥、密码、Token 或商户凭证**。`backend/.env.example` 全部为占位值。
 - `demo/closure-env.json` 与 `scripts/closure-e2e.mjs` 里的值是**显式标注的虚拟演示值**

@@ -1,42 +1,42 @@
 // ============================================================================
-// 研迹 · 定价与佣金规则（2026-11-09 第二次修订）
+// 定价与佣金规则（开源副本）
+//
+// ⚠️ 本文件中的所有金额均为「占位值」（0.01 元），真实定价与市场调研数据已移除。
+//    使用者请按自己的业务填写：服务价目、记录包阶梯、课题定价矩阵、代理佣金与过程奖。
 //
 // 唯一配置入口：改比例、改价格、改有效期、改阶梯只改本文件，业务代码不硬编码数字。
-// 口径全文见 docs/2026-11-09_课题定价与代理佣金有效性评估.md。
-//
-// 历次口径修正（勿再按旧口径写文档/代码）：
-//   旧 1：commissionRate = 专家分成（科学家 70% / 博士 60%），平台拿 30% / 40%。
-//   新 1：平台从学生/家长付费中「抽成」8%~20%，导师实得 80%~92%，逐笔存算式。
-//   旧 2：代理佣金 5% 一刀切，所有品类都计（含导师服务单）。
-//   新 2：代理只提「学生和家长付款」的 C 端品类，导师服务单一律不计；
-//         比例改「分品类 + 累计阶梯 + 学校团购加成」，并给课题重定价 v2。
-//   归属不按省市，按「邀请码首触绑定 + 学校线索报备」，见 lib/attribution.js。
+// 结构说明：
+//   一、非课题类服务价目（EXPERT_SERVICES）
+//   二、导师平台抽成规则（PLATFORM_FEE / resolvePlatformFee）
+//   三、课题定价矩阵（TOPIC_PRICING / resolveTopicPrice）
+//   四、代理佣金规则（AGENT_COMMISSION / LEAD_BONUS / resolveAgentRate）
+// 归属不按省市，按「邀请码首触绑定 + 学校线索报备」，见 lib/attribution.js。
 // ============================================================================
 
 // ---------------------------------------------------------------------------
 // 一、非课题类服务价目
 // 键 = serviceKey（小程序专家大厅传的就是它）；expertType 用于匹配专家身份。
 // serviceKind: review=写评价/背书签章；tutoring=上线辅导。
-// 课题价格实时读根目录 topics.json，不在此处重复定义（矩阵见第四节）。
+// 课题价格实时读根目录 topics.json，不在此处重复定义（矩阵见第三节）。
 // ---------------------------------------------------------------------------
 const EXPERT_SERVICES = {
   scientist: {
     label: '科学家 · 课题评价与背书签章',
-    price: 899,                 // /次（评价意见 + 数字签名档案 + 存证链锚定）
+    price: 0.01,                // 占位价：/次（评价意见 + 数字签名档案 + 存证链锚定）
     expertType: 'scientist',
     serviceKind: 'review',
     settlementDays: 3
   },
   scientist_tutoring: {
     label: '科学家 · 1v1 线上辅导（45 分钟）',
-    price: 1299,                // /节
+    price: 0.01,                // 占位价：/节
     expertType: 'scientist',
     serviceKind: 'tutoring',
     settlementDays: 3
   },
   phd: {
     label: '海归博士 · 1v1 科研指导（45 分钟）',
-    price: 399,                 // /节
+    price: 0.01,                // 占位价：/节
     expertType: 'phd',
     serviceKind: 'tutoring',
     settlementDays: 3
@@ -44,25 +44,24 @@ const EXPERT_SERVICES = {
 };
 
 // 综评佐证材料 PDF：纯排版输出，平台服务，不参与导师分成、低于计佣门槛
-const EVAL_PDF_PRICE = 199;
+const EVAL_PDF_PRICE = 0.01;   // 占位价
 // 签字核验记录包：1 条带签字人实名核验的记录 + 对外可核对凭证 + 入册。
 // 卖的是「可被外人核对」，不是 PDF，也不是认证；对外话术不得写「升学依据」。
 //
-// 定价口径（用户 2026-11-09 决策）：
-//   这是平台的主要营收项，399 元太低 —— 基准价 2,000 元；
-//   价格随「平台可信度 / 使用度」提升而阶梯上调（用累计已支付记录包数做可信度代理指标）。
-//   已支付订单按支付当时的价格结算，涨价新价不追溯历史订单。
+// 价格说明（开源副本）：真实基准价与阶梯已移除，全部替换为占位值 0.01 元。
+// 阶梯机制保留：按累计「已支付且未冲正」的 record_kit 订单数升档，只涨不跌；
+// 已支付订单按支付当时的价格结算，涨价不追溯历史订单。
 // 状态：价格与佣金口径已就位，record_kit 下单入口见 routes/orderRoutes.js
 //       POST /api/order/record-kit/create（按下单当时的阶梯价成交）。
 const RECORD_KIT_PRICING = {
-  basePrice: 2000,              // 起步期基准价（元）
+  basePrice: 0.01,             // 占位价（元）：使用者填自己的基准价
   manualPrice: null,            // 运营人工价：优先级最高（活动/大客户谈判用），null = 按阶梯
   // 可信度里程碑：按累计「已支付且未冲正」的 record_kit 订单数升档，只涨不跌
   trustTiers: [
-    { minKits: 0,    price: 2000, milestone: '起步期（0–499 单）' },
-    { minKits: 500,  price: 2600, milestone: '规模验证期（500–1,999 单）' },
-    { minKits: 2000, price: 3200, milestone: '区域信任期（2,000–7,999 单）' },
-    { minKits: 8000, price: 3980, milestone: '全国信任期（8,000 单+）' }
+    { minKits: 0, price: 0.01, milestone: '第 1 档（占位）' },
+    { minKits: 1, price: 0.01, milestone: '第 2 档（占位）' },
+    { minKits: 2, price: 0.01, milestone: '第 3 档（占位）' },
+    { minKits: 3, price: 0.01, milestone: '第 4 档（占位）' }
   ],
   note: '记录包是核验服务不是认证；价格只随平台累计交付量（可信度代理指标）阶梯上调，历史订单不追溯。'
 };
@@ -136,33 +135,23 @@ function resolvePlatformFee ({ acquisition = 'platform', completed = 0, serviceK
 }
 
 // ---------------------------------------------------------------------------
-// 三、课题定价 v2：难度 × BOM 二维矩阵
+// 三、课题定价：难度 × BOM 二维矩阵
 //
-// 依据（详见设计文档第三、四节）：
-//   · 家庭单个素质课年均中位数 3,850 元；2,000–5,000 元占 42% 且满意度最高；
-//   · 素养类培训学期客单价 4,219 元；县域家长支付锚点 3,000 元；
-//   · C 端科研营 8,800–24,800 元是「重服务 + 导师时间 + 食宿」，研迹不交付这些，不能对标；
-//   · 官方免费的课题真实性认证平台已存在，溢价只能来自「签字与核验」，不能来自「独家认证」。
-// 因此主力压在 1,680–1,980，前沿含硬件封顶 2,980（不越过 3,000 锚点）。
+// 开源副本说明：真实价格矩阵与市场调研锚点已移除，全部替换为占位值 0.01 元。
+// 使用者请按自己的客单价与成本结构填写 tiers；overrides 可按课题 id 单独覆盖。
 // ---------------------------------------------------------------------------
 const TOPIC_PRICING = {
   version: 'v2-2026-11-09',
   tiers: {
-    '启蒙': { none: 680,  consumable: 780,  kit: 980 },   // 试错/引流层，不参与代理佣金
-    '探索': { none: 1680, consumable: 1880, kit: 1980 },  // 主力层
-    '前沿': { none: 2280, consumable: 2480, kit: 2980 }   // 深度层
+    '启蒙': { none: 0.01, consumable: 0.01, kit: 0.01 },   // 占位价
+    '探索': { none: 0.01, consumable: 0.01, kit: 0.01 },   // 占位价
+    '前沿': { none: 0.01, consumable: 0.01, kit: 0.01 }    // 占位价
   },
   // 个别课题可单独覆盖（键 = topics.json 的 id），空对象 = 全部按矩阵
   overrides: {},
   originalPriceField: 'originalPrice',
-  // 市场锚点（只作注释性数据，不参与计算；改价前先看这几个数）
-  anchors: {
-    familyAnnualMedian: 3850,
-    sweetSpot: [2000, 5000],
-    semesterAverageTicket: 4219,
-    countyBudgetCeiling: 3000,
-    competitorShortCamp: [8800, 24800]
-  }
+  // 市场锚点：原项目的调研数据已移除，使用者自行填写（只作注释性数据，不参与计算）
+  anchors: {}
 };
 
 // hardware 字段 → BOM 档位。none=无需硬件/自备；kit=电子机械套件；其余=实验耗材
@@ -210,9 +199,9 @@ const AGENT_COMMISSION = {
   ],
   schoolLeadBonus: 0.02,       // 学校报备保护期内团购单（归属来源 = lead）额外加成
   maxRate: 0.20,               // 比例硬上限，叠加后不得突破
-  maxPerOrder: 600,            // 单笔封顶（团购大单保护）
-  // 分品类计佣金额门槛：启蒙引流层与 199 元基础 PDF 不参与计佣
-  minAmountByType: { topic: 1000, record_kit: 0, eval_pdf: 1000 },
+  maxPerOrder: 999999,         // 占位值：单笔封顶（团购大单保护），使用者按自己的风控填写
+  // 分品类计佣金额门槛（占位值，使用者按自己的价格体系填写）
+  minAmountByType: { topic: 0, record_kit: 0, eval_pdf: 0 },   // 占位值：不设计佣门槛
   minOrderAmount: 0,           // 兼容旧字段（旧代码按数字比较），不再作为主口径
   settlementDays: 3,          // T+3
   attributionDays: 180,       // 邀请码首触归属有效期
@@ -230,14 +219,14 @@ const AGENT_COMMISSION = {
 
 // 学校线索过程奖：解决「做一个学校要跑 3~6 个月、纯比例佣金期间零收入」
 // 记在独立 agent_bonuses 表，不污染 commissions 账本（账本只记成交佣金）。
-// 分两档（用户 2026-11-09 决策：C 端为主，宝妈能做 G 端更好；B 端商务成本高不碰）：
+// 分两档（金额为占位值，使用者按自己的渠道成本填写）：
 //   school  = 单所学校 / 培训机构（B 端入门，走团购单 + 报备保护期）
 //   district = 区县教育局 / 教师发展中心 / 多校教育集团（G 端，周期长、单值大，过程奖加倍）
 const LEAD_BONUS = {
-  school: { onApprove: 50,  onFirstOrder: 100 },   // 单校报备审核通过 / 保护期内首单
-  district: { onApprove: 300, onFirstOrder: 800 }, // G 端报备审核通过 / 首单（区县级）
-  onApprove: 50,              // 兼容旧字段（school 档）
-  onFirstOrder: 100,          // 兼容旧字段（school 档）
+  school: { onApprove: 0.01, onFirstOrder: 0.01 },  // 占位值：单校报备审核通过 / 保护期内首单
+  district: { onApprove: 0.01, onFirstOrder: 0.01 },// 占位值：G 端报备审核通过 / 首单（区县级）
+  onApprove: 0.01,            // 占位值，兼容旧字段（school 档）
+  onFirstOrder: 0.01,         // 占位值，兼容旧字段（school 档）
   // G 端成交除过程奖外，团购比例加成走 AGENT_COMMISSION.schoolLeadBonus（对 G 端团购单同样生效）
   note: '过程奖不是佣金、不按人数计、不与下线挂钩；只奖「报备—审核—首单」三个真实动作，G 端（区县级）加倍。'
 };

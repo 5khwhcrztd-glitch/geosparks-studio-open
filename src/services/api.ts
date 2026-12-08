@@ -487,7 +487,7 @@ export async function payOrder (orderId: number): Promise<any> {
 
 // 专家目录（公开）：科学家 / 海归博士浏览与预约
 // 没有专家时返回空数组（页面显示"名单筹备中"），不再用虚构专家占位 ——
-// 一个"演示科学家（虚位以待）¥899"的卡片，审核和用户都会当成真实可购买服务。
+// 一个"演示科学家（虚位以待）"的卡片，审核和用户都会当成真实可购买服务。
 export const getExpertDirectory = (): Promise<any[]> =>
   demoFallback(() => request('experts'), demoExperts, '专家目录')
 

@@ -6,7 +6,7 @@
       "direction": "移动机器人 + 目标检测",
       "institution": "研迹课题组（试点）",
       "summary": "完成视觉感知与运动控制的教学级闭环：使用树莓派与开源 YOLOv8（或同级轻量模型）实现目标检测，并将检测结果转化为运动指令。默认验收以「检测可用 + 控制逻辑跑通 + 调参记录完整」为准；完整麦克纳姆轮底盘与复杂巡检场景为可选扩展，避免家庭条件不足无法结题。验证目标：在固定测试视频或简易场景下给出可复现的检测表现记录与控制参数表。",
-      "price": 2980,
+      "price": 0.01,
       "difficulty": "前沿",
       "duration": "4-6周",
       "hardware": "树莓派4B开发板 + 麦克纳姆轮底盘套件 + USB摄像头 免驱",
@@ -66,7 +66,7 @@
       "level": 3,
       "domain": "frontier",
       "reviewCadence": "monthly",
-      "originalPrice": 2280
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-002",
@@ -74,7 +74,7 @@
       "direction": "大数据 + 地理",
       "institution": "研迹课题组（试点）",
       "summary": "用 AI 给山区\"做体检\"。下载 DEM、降雨等 8 类开源数据建立样本，训练 LightGBM 滑坡易发性模型并绘制风险地图，再用公开的历史滑坡点检验模型的预测能力。",
-      "price": 2280,
+      "price": 0.01,
       "difficulty": "前沿",
       "duration": "4周",
       "hardware": "无需硬件（公开数据课题，自备电脑即可）",
@@ -140,7 +140,7 @@
       "level": 3,
       "domain": "applied",
       "reviewCadence": "quarterly",
-      "originalPrice": 1980
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-003",
@@ -148,7 +148,7 @@
       "direction": "大数据 + 地理",
       "institution": "研迹课题组（试点）",
       "summary": "开发一款\"个人碳足迹计算\"小程序，接入公开碳排放因子库即时计算日常行为碳排，由大模型生成个性化减排建议，并设计小样本行为观察实验，检验工具对生活习惯的提示作用。",
-      "price": 1680,
+      "price": 0.01,
       "difficulty": "探索",
       "duration": "3-4周",
       "hardware": "无需硬件（纯软件课题，自备电脑即可）",
@@ -192,7 +192,7 @@
       "level": 2,
       "domain": "applied",
       "reviewCadence": "quarterly",
-      "originalPrice": 1680
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-004",
@@ -200,7 +200,7 @@
       "direction": "AI + 大气环境（数据验证）",
       "institution": "研迹课题组（试点）",
       "summary": "不依赖无法在普通笔记本稳定复现的超大气象大模型本地部署。改用公开再分析/气象数据与天气 App 预报、可选校园或家用温湿度记录，对同一地点未来1–3天的气温或降水进行对比，用 RMSE/MAE 等指标评估误差并分析高误差天气类型。验证目标：完成≥14天对比样本并给出分天气类型的误差表。零或近零物料。禁止宣称可替代专业气象台。",
-      "price": 1680,
+      "price": 0.01,
       "difficulty": "探索",
       "duration": "3-4周",
       "hardware": "无需硬件（公开数据课题，自备电脑即可）",
@@ -230,7 +230,7 @@
       "level": 2,
       "domain": "applied",
       "reviewCadence": "yearly",
-      "originalPrice": 980
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-005",
@@ -238,7 +238,7 @@
       "direction": "大数据 + 地理",
       "institution": "研迹课题组（试点）",
       "summary": "把手机升级为\"微塑料猎手\"。外接显微镜头采集滤膜显微图像并标注 5 类形态颗粒，基于 ResNet50 迁移学习训练分类模型，检验小样本条件下模型的可用水准，并与肉眼分类的耗时效率对比。",
-      "price": 1980,
+      "price": 0.01,
       "difficulty": "探索",
       "duration": "3周",
       "hardware": "手机显微镜镜头 100倍 + 微孔滤膜 0.45微米 混合纤维素 + 抽滤装置 实验室",
@@ -288,7 +288,7 @@
       "level": 2,
       "domain": "applied",
       "reviewCadence": "quarterly",
-      "originalPrice": 1880
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-006",
@@ -296,7 +296,7 @@
       "direction": "机械臂 + 视觉大模型",
       "institution": "研迹课题组（试点）",
       "summary": "主线完成垃圾图像分类：基于 CLIP 等视觉-语言模型做零样本或 LoRA 轻量微调，建立小样本数据集，实测准确率与推理耗时并分析瓶颈。桌面机械臂分拣仅为可选扩展，不作为家庭结题必要条件。验证目标：在自建测试集上给出分类指标与耗时数据；讨论类别混淆与部署限制。",
-      "price": 2280,
+      "price": 0.01,
       "difficulty": "前沿",
       "duration": "4周",
       "hardware": "无需硬件（纯软件课题，自备电脑即可）",
@@ -350,7 +350,7 @@
       "level": 3,
       "domain": "frontier",
       "reviewCadence": "monthly",
-      "originalPrice": 1680
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-007",
@@ -358,7 +358,7 @@
       "direction": "移动机器人 + 路径规划（教学版）",
       "institution": "研迹课题组（试点）",
       "summary": "以安全为前提的室内导航入门：优先在仿真或录制轨迹中验证传感器避障与路径规划逻辑（如栅格地图与 A* 思想），可选低速小车实地演示。删除任何蒙眼真人测试。验证目标：在仿真或实车上完成可重复的避障测试用例并记录成功率。强调伦理与安全。有实车则成本另计；无实车可用仿真结题。",
-      "price": 1680,
+      "price": 0.01,
       "difficulty": "探索",
       "duration": "4周",
       "hardware": "仿真零成本；可选轮式小车底盘 + 超声波/红外避障",
@@ -388,7 +388,7 @@
       "level": 2,
       "domain": "applied",
       "reviewCadence": "yearly",
-      "originalPrice": 1280
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-008",
@@ -396,7 +396,7 @@
       "direction": "人工智能 + 生物医药",
       "institution": "研迹课题组（试点）",
       "summary": "计算部分在家完成：用开源工具生成候选引物，并用脚本对接 NCBI BLAST 等评估脱靶风险，形成可复查的设计报告。湿实验（合成、PCR、电泳）仅在具备合作实验室时作为扩展；无实验室学生以计算设计与风险分析完整结题。验证目标：输出引物设计参数表、脱靶评估记录与方法学讨论。不宣称临床级分子诊断能力。",
-      "price": 1680,
+      "price": 0.01,
       "difficulty": "探索",
       "duration": "3-4周",
       "hardware": "无需硬件（计算在家完成，湿实验在合作实验室开放日）",
@@ -446,7 +446,7 @@
       "level": 2,
       "domain": "applied",
       "reviewCadence": "quarterly",
-      "originalPrice": 2180
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-009",
@@ -454,7 +454,7 @@
       "direction": "生物/环境科学",
       "institution": "研迹课题组（试点）",
       "summary": "用培养皿滤纸法测试干旱、高温、盐碱三种胁迫对玉米/大豆/菠菜种子萌发的影响，并验证\"浸泡预处理\"能否提高抗逆性。验证目标：量化三种胁迫对萌发率与萌发指数的影响差异。本课题为教学级实验设计，重点训练对照实验、重复样与随机化三原则。",
-      "price": 780,
+      "price": 0.01,
       "difficulty": "启蒙",
       "duration": "4周",
       "hardware": "玻璃培养皿 9cm + 玉米种子 大豆种子 菠菜种子",
@@ -479,7 +479,7 @@
       "level": 1,
       "domain": "basic",
       "reviewCadence": "yearly",
-      "originalPrice": 880
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-010",
@@ -487,7 +487,7 @@
       "direction": "生物/物理交叉",
       "institution": "研迹课题组（试点）",
       "summary": "测试古典乐、摇滚乐与白噪音（统一到 70dB±2）对绿豆萌发和水培生菜生长的影响。这是一个文献结论存在争议的领域，本课题重点训练\"假设—实验—无论结果如何都能讨论\"的完整科研闭环：阴性结果同样是科学结果，学生需在报告中给出至少 3 个可能的解释与改进设计。",
-      "price": 780,
+      "price": 0.01,
       "difficulty": "启蒙",
       "duration": "3周",
       "hardware": "绿豆种子 芽菜 + 水培蔬菜容器 定植篮 + 水培营养液 通用型",
@@ -512,7 +512,7 @@
       "level": 1,
       "domain": "basic",
       "reviewCadence": "yearly",
-      "originalPrice": 780
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-011",
@@ -520,7 +520,7 @@
       "direction": "环境/园艺",
       "institution": "研迹课题组（试点）",
       "summary": "家庭园艺场景：用咖啡渣、蛋壳粉两种常见厨余改良剂处理酸性土壤，种植小白菜/蒜苗，验证目标：比较两种改良剂对土壤 pH 与植物长势的影响。学会使用 pH 试纸/土壤检测仪并理解\"改良剂起效需要时间\"。",
-      "price": 780,
+      "price": 0.01,
       "difficulty": "启蒙",
       "duration": "4周",
       "hardware": "土壤pH计 高精度 + 小白菜种子 生菜种子 + 酸性营养土 种植",
@@ -545,7 +545,7 @@
       "level": 1,
       "domain": "basic",
       "reviewCadence": "yearly",
-      "originalPrice": 680
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-012",
@@ -553,7 +553,7 @@
       "direction": "环境科学",
       "institution": "研迹课题组（试点）",
       "summary": "在阳台用堆肥桶处理家庭厨余，比较不同配比（厨余/干叶/纸屑碳氮比）的腐熟速度与气味控制。验证目标：找到适合家庭场景的低异味堆肥配方，并用温度、颜色、气味等指标评价腐熟度。4-6 周长周期课题，训练长期实验管理能力。",
-      "price": 780,
+      "price": 0.01,
       "difficulty": "启蒙",
       "duration": "4-6周",
       "hardware": "保温堆肥桶 阳台 + 堆肥温度计 长探针",
@@ -578,7 +578,7 @@
       "level": 1,
       "domain": "basic",
       "reviewCadence": "yearly",
-      "originalPrice": 780
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-013",
@@ -586,7 +586,7 @@
       "direction": "生态学",
       "institution": "研迹课题组（试点）",
       "summary": "化感作用（allelopathy）是生态学正式研究方向：用本土植物（如 garlic mustard 相关研究范式）叶片浸提液处理入侵植物（如加拿大一枝黄花）种子，验证目标：量化浸提液浓度对入侵种萌发率与幼苗生长的抑制效应。设置浓度梯度与对照，是真正有科研味的课题。",
-      "price": 1880,
+      "price": 0.01,
       "difficulty": "探索",
       "duration": "4-5周",
       "hardware": "锥形瓶 培养皿套装 + 定量滤纸 11cm + 萝卜种子 小麦种子",
@@ -616,7 +616,7 @@
       "level": 2,
       "domain": "basic",
       "reviewCadence": "yearly",
-      "originalPrice": 1080
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-014",
@@ -624,7 +624,7 @@
       "direction": "生态学",
       "institution": "研迹课题组（试点）",
       "summary": "分解袋法（litter bag method）是生态学标准方法：将不同树种（如杨树/槐树/松针）的落叶装网袋埋入土壤，定期取样称重，验证目标：比较针叶与阔叶落叶的分解速率差异，并观察土壤动物参与情况。",
-      "price": 1880,
+      "price": 0.01,
       "difficulty": "探索",
       "duration": "5-6周",
       "hardware": "尼龙网袋 分解袋 + 电子天平 0.01g",
@@ -654,7 +654,7 @@
       "level": 2,
       "domain": "basic",
       "reviewCadence": "yearly",
-      "originalPrice": 980
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-015",
@@ -662,7 +662,7 @@
       "direction": "生态农业",
       "institution": "研迹课题组（试点）",
       "summary": "土壤呼吸（土壤排放 CO₂）是陆地碳循环关键环节：自制碱液捕集装置（排水集气/滴定法的简化版）测量施无机肥与有机肥土壤的 CO₂ 释放量，验证目标：比较两种施肥处理的土壤呼吸强度差异及其与土壤湿度的关系。",
-      "price": 1880,
+      "price": 0.01,
       "difficulty": "探索",
       "duration": "4-5周",
       "hardware": "碱石灰 实验试剂 + 密封桶 带盖",
@@ -692,7 +692,7 @@
       "level": 2,
       "domain": "basic",
       "reviewCadence": "yearly",
-      "originalPrice": 1180
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-016",
@@ -700,7 +700,7 @@
       "direction": "生态农业",
       "institution": "研迹课题组（试点）",
       "summary": "地膜覆盖是农业增产常用手段但可能抑制土壤气体交换：在花箱中设置裸土/普通地膜/可降解地膜三种处理种植作物，用土壤呼吸装置测量各组 CO₂ 释放，验证目标：量化地膜覆盖对土壤呼吸强度的影响差异，并与作物长势对照。",
-      "price": 1880,
+      "price": 0.01,
       "difficulty": "探索",
       "duration": "4-5周",
       "hardware": "普通地膜 PE 白色 + 可降解地膜 + 种植花箱 长方形",
@@ -730,7 +730,7 @@
       "level": 2,
       "domain": "basic",
       "reviewCadence": "yearly",
-      "originalPrice": 1180
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-017",
@@ -738,7 +738,7 @@
       "direction": "生态学（高阶）",
       "institution": "研迹课题组（试点）",
       "summary": "设置充分供水/中度干旱/重度干旱三档控水处理，测量土壤呼吸随干旱程度的变化，并记录植物抗旱表现（萎蔫恢复能力、叶片状态）。验证目标：建立干旱梯度与土壤呼吸抑制程度的对应关系。控水管理要求高，适合有耐心的高阶学生。",
-      "price": 2480,
+      "price": 0.01,
       "difficulty": "前沿",
       "duration": "5-6周",
       "hardware": "花盆 加厚 大号 + 土壤湿度计",
@@ -778,7 +778,7 @@
       "level": 3,
       "domain": "basic",
       "reviewCadence": "yearly",
-      "originalPrice": 1280
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-018",
@@ -786,7 +786,7 @@
       "direction": "双碳/环境",
       "institution": "研迹课题组（试点）",
       "summary": "用密封容器+排水集气法收集不同厨余（果皮/菜叶/剩饭）厌氧降解产生的气体，通过排水量估算产气速率，验证目标：比较不同厨余类型的产气强度差异，理解厌氧产甲烷的条件。零昂贵仪器，方法为中学化学/生物标准集气法。",
-      "price": 1880,
+      "price": 0.01,
       "difficulty": "探索",
       "duration": "3-4周",
       "hardware": "密封桶 食品级 + 集气瓶 排水法",
@@ -816,7 +816,7 @@
       "level": 2,
       "domain": "basic",
       "reviewCadence": "yearly",
-      "originalPrice": 1080
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-019",
@@ -824,7 +824,7 @@
       "direction": "环保/AI（与 TOPIC-005 共用显微物料）",
       "institution": "研迹课题组（试点）",
       "summary": "在降雨后的路面排水口、屋檐落水管等点位采集雨水径流样本，用简易浮选+滤膜过滤法富集微塑料，手机显微镜头拍照计数。验证目标：比较不同地表类型（马路/草坪/停车场）径流中微塑料丰度差异。与 TOPIC-005 共用显微适配器物料。",
-      "price": 780,
+      "price": 0.01,
       "difficulty": "启蒙",
       "duration": "3周",
       "hardware": "手机显微镜头 100倍 + 采样瓶 聚乙烯 500ml",
@@ -849,7 +849,7 @@
       "level": 1,
       "domain": "basic",
       "reviewCadence": "yearly",
-      "originalPrice": 880
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-020",
@@ -857,7 +857,7 @@
       "direction": "生态/城市环境",
       "institution": "研迹课题组（试点）",
       "summary": "在柏油路旁、草坪、树荫下、裸地四类地表采集表层土壤，用呼吸测量装置比较微生物活性（CO₂ 释放速率），并记录各地表温度。验证目标：建立地表温度与土壤微生物活性的负相关证据链，理解城市热岛的生态代价。",
-      "price": 1880,
+      "price": 0.01,
       "difficulty": "探索",
       "duration": "3-4周",
       "hardware": "土壤温度计 探针 + 自封袋 样品袋",
@@ -887,7 +887,7 @@
       "level": 2,
       "domain": "basic",
       "reviewCadence": "yearly",
-      "originalPrice": 980
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-021",
@@ -895,7 +895,7 @@
       "direction": "AI+城市数据",
       "institution": "研迹课题组（试点）",
       "summary": "用手机测倾角 App + 卷尺测量行道树的倾斜角度、胸径、冠幅与根周环境，建立风险评分表并为每棵树分级。验证目标：形成一份包含 20+ 棵树的倒伏风险分级地图（学生版分析，不构成官方评估）。可延伸用照片训练简单的树形识别模型。",
-      "price": 1880,
+      "price": 0.01,
       "difficulty": "探索",
       "duration": "3-4周",
       "hardware": "卷尺 5米 + 测距激光 手持",
@@ -925,7 +925,7 @@
       "level": 2,
       "domain": "applied",
       "reviewCadence": "quarterly",
-      "originalPrice": 880
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-022",
@@ -933,7 +933,7 @@
       "direction": "社会科学（零物料）",
       "institution": "研迹课题组（试点）",
       "summary": "设计问卷调查身边同学对 AI 的认知、使用频率与信任度，结合气象/农业等行业的 AI 应用案例做对照分析。验证目标：完成 30+ 有效样本的描述性统计与 2-3 个交叉分析。训练问卷设计、知情同意、偏差识别等社科基本功，零物料适合作为人文入口课题。",
-      "price": 680,
+      "price": 0.01,
       "difficulty": "启蒙",
       "duration": "3周",
       "hardware": "无需硬件（问卷调研，手机或电脑即可）",
@@ -958,7 +958,7 @@
       "level": 1,
       "domain": "basic",
       "reviewCadence": "yearly",
-      "originalPrice": 580
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-023",
@@ -966,7 +966,7 @@
       "direction": "数据科学（零物料）",
       "institution": "研迹课题组（试点）",
       "summary": "用公开风速/气象数据集（Kaggle 或国家气象数据）训练风电功率预测模型：从风速-功率散点规律入手，比较线性回归与树模型的预测误差。验证目标：在测试集上给出误差评估并分析极端风速区间的模型失效原因。纯数据课题，零物料。",
-      "price": 1680,
+      "price": 0.01,
       "difficulty": "探索",
       "duration": "3-4周",
       "hardware": "无需硬件（公开数据课题，自备电脑即可）",
@@ -996,7 +996,7 @@
       "level": 2,
       "domain": "applied",
       "reviewCadence": "quarterly",
-      "originalPrice": 680
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-024",
@@ -1004,7 +1004,7 @@
       "direction": "数据+地理（高阶）",
       "institution": "研迹课题组（试点）",
       "summary": "结合公开的DEM高程、土地利用、排水管网资料，用 GIS 叠加分析识别城市内涝高风险区，并在降雨后实地验证 2-3 个点位积水情况。验证目标：高风险区与实际积水点位的吻合度评估（验证目标 ≥ 70%）。学生版分析不构成官方评估。",
-      "price": 2280,
+      "price": 0.01,
       "difficulty": "前沿",
       "duration": "4-6周",
       "hardware": "无需硬件（公开数据 + GIS，自备电脑即可）",
@@ -1044,7 +1044,7 @@
       "level": 3,
       "domain": "applied",
       "reviewCadence": "quarterly",
-      "originalPrice": 1280
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-025",
@@ -1052,7 +1052,7 @@
       "direction": "强化学习（纯软件）",
       "institution": "研迹课题组（试点）",
       "summary": "从 Gymnasium 经典环境入门强化学习：先用 Q-learning 解决 CliffWalking（悬崖漫步）问题并可视化策略，再进阶用 DQN 控制 CartPole/倒立摆。验证目标：智能体在测试轮次中达到稳定收敛表现。全程 Colab 免费可跑，零物料，是 AI 方向最有含金量的入门路径。",
-      "price": 2280,
+      "price": 0.01,
       "difficulty": "前沿",
       "duration": "4周",
       "hardware": "无需硬件（纯软件课题，自备电脑即可）",
@@ -1092,7 +1092,7 @@
       "level": 3,
       "domain": "frontier",
       "reviewCadence": "monthly",
-      "originalPrice": 780
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-026",
@@ -1100,7 +1100,7 @@
       "direction": "AI+农业",
       "institution": "研迹课题组（试点）",
       "summary": "用公开植物病害数据集（如 PlantVillage）+ 少量自拍叶片照片，训练图像分类模型并封装成可用的识别工具。验证目标：自拍照测试集上给出真实准确率评估，并与公开数据集表现对比，讨论\"数据分布差异导致的泛化下降\"。纯视觉方案，家庭可完成。",
-      "price": 1680,
+      "price": 0.01,
       "difficulty": "探索",
       "duration": "4周",
       "hardware": "无需硬件（纯软件课题，自备电脑即可）",
@@ -1130,7 +1130,7 @@
       "level": 2,
       "domain": "applied",
       "reviewCadence": "quarterly",
-      "originalPrice": 980
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-E01",
@@ -1138,7 +1138,7 @@
       "direction": "嵌入式传感 + 环境数据",
       "institution": "研迹课题组（试点）",
       "summary": "用 ESP32 搭建阳台小气象站，连续记录温度、湿度与光照，并主动施加至少 2 种管理干预（如遮阳、浇水），用数据验证干预对小环境的影响。验证目标：① ≥14 天有效数据、日完整率≥85%；② 完成与家用温湿度计的对比标定并报告偏差；③ 至少 2 次干预的前后对比。物料约 80–150 元。仅 USB/正规 5V 供电，禁止改装市电。教学级实验，不作气象业务结论。",
-      "price": 980,
+      "price": 0.01,
       "difficulty": "启蒙",
       "duration": "3-4周",
       "hardware": "ESP32 开发板 + DHT22 温湿度传感器 + BH1750 光照传感器模块",
@@ -1171,7 +1171,7 @@
       "level": 1,
       "domain": "basic",
       "reviewCadence": "yearly",
-      "originalPrice": 980
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-E02",
@@ -1179,7 +1179,7 @@
       "direction": "嵌入式传感 + 室内空气",
       "institution": "研迹课题组（试点）",
       "summary": "用 ESP32 与 CO₂ 传感器测量关门窗积累与开窗通风过程，量化上升速率与降回时间。验证目标：① ≥5 次可重复实验；② 报告上升速率与降回时间；③ 讨论预热、漂移与人员干扰。物料约 120–250 元。不构成健康诊疗建议，仅作通风换气的工程测量练习。",
-      "price": 1980,
+      "price": 0.01,
       "difficulty": "探索",
       "duration": "3-4周",
       "hardware": "ESP32 开发板 + SCD41 CO2 传感器 二氧化碳 + 杜邦线 母对母 20cm",
@@ -1209,7 +1209,7 @@
       "level": 2,
       "domain": "applied",
       "reviewCadence": "yearly",
-      "originalPrice": 1080
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-E03",
@@ -1217,7 +1217,7 @@
       "direction": "嵌入式 + 简单控制策略",
       "institution": "研迹课题组（试点）",
       "summary": "用 ESP32 与电容式土壤湿度传感器，比较定时浇水与阈值触发浇水对湿度稳定性与浇水次数的影响。验证目标：① 两种策略各运行不少于 7 天；② 比较湿度波动与浇水次数；③ 记录误触发与安装位置影响。默认人工浇水加监测；泵阀为可选扩展。物料约 60–120 元。",
-      "price": 1980,
+      "price": 0.01,
       "difficulty": "探索",
       "duration": "3-4周",
       "hardware": "ESP32 开发板 + 电容式土壤湿度传感器 防腐 + 微型水泵 5V 继电器模块",
@@ -1247,7 +1247,7 @@
       "level": 2,
       "domain": "applied",
       "reviewCadence": "yearly",
-      "originalPrice": 980
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-E04",
@@ -1255,7 +1255,7 @@
       "direction": "嵌入式 + 城市环境感知",
       "institution": "研迹课题组（试点）",
       "summary": "用 ESP32 与声级模块在固定点位分时段采样，比较不同地点与工作日或休息日的相对声级。验证目标：① 不少于 3 个点位并覆盖工作日与休息日；② 给出各点早晚相对对比；③ 写明精度局限，结论仅作相对比较，不作执法证据。物料约 50–120 元。",
-      "price": 1980,
+      "price": 0.01,
       "difficulty": "探索",
       "duration": "3周",
       "hardware": "ESP32 开发板 + INMP441 I2S 麦克风模块 + 移动电源 10000mAh",
@@ -1285,7 +1285,7 @@
       "level": 2,
       "domain": "applied",
       "reviewCadence": "yearly",
-      "originalPrice": 880
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-E05",
@@ -1293,7 +1293,7 @@
       "direction": "能源测量 + 数据记录",
       "institution": "研迹课题组（试点）",
       "summary": "使用具备安全认证的成品功率计量插座，测量常见电器工作态与待机态功率，估算隐形待机用电数量级。验证目标：① 不少于 5 类电器的工作或待机数据；② 给出减少待机后的月度度数数量级估算；③ 安全反思专章。禁止学生改装家用市电或裸接墙插。物料以成品计量插座为主约 40–100 元。",
-      "price": 980,
+      "price": 0.01,
       "difficulty": "启蒙",
       "duration": "2-3周",
       "hardware": "计量插座 功率 电量显示",
@@ -1318,7 +1318,7 @@
       "level": 1,
       "domain": "basic",
       "reviewCadence": "yearly",
-      "originalPrice": 880
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-A01",
@@ -1326,7 +1326,7 @@
       "direction": "生成式 AI 评估（纯软件）",
       "institution": "研迹课题组（试点）",
       "summary": "在个人电脑使用 Ollama 等工具运行开源小模型，以固定 30 题统计胡编、拒答与正确比例，并对比仅模型与可查阅给定资料两种条件。验证目标：完成双条件测试并给出对比表；讨论隐私与适用边界。零电子物料。不作权威模型排行宣称。",
-      "price": 1680,
+      "price": 0.01,
       "difficulty": "探索",
       "duration": "3周",
       "hardware": "无需硬件（自备笔记本 + 开源小模型）",
@@ -1356,7 +1356,7 @@
       "level": 2,
       "domain": "applied",
       "reviewCadence": "yearly",
-      "originalPrice": 780
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-A02",
@@ -1364,7 +1364,7 @@
       "direction": "AI 媒体素养 + 简单检测工具",
       "institution": "研迹课题组（试点）",
       "summary": "自建真实照片与 AI 生成图混合图集，进行人眼盲测，并与公开检测工具对比准确率。验证目标：图集不少于 40 张且类别均衡；给出人眼与工具指标；分析易错类型。注意肖像与传播伦理。零或近零物料。",
-      "price": 1680,
+      "price": 0.01,
       "difficulty": "探索",
       "duration": "3周",
       "hardware": "无需硬件（自备笔记本 + 开源图像工具）",
@@ -1394,7 +1394,7 @@
       "level": 2,
       "domain": "applied",
       "reviewCadence": "yearly",
-      "originalPrice": 780
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-027",
@@ -1402,7 +1402,7 @@
       "direction": "人文/历史地理（非理科入口）",
       "institution": "研迹课题组（试点）",
       "summary": "选定一段身边的运河/古河道遗存，通过实地走访、拍摄现状、查阅地方志与文献，梳理其历史变迁与保护现状。验证目标：完成一份图文并茂的遗迹现状调查档案与保护建议（学生版）。非理科生的优质入口课题，训练田野调查与史料互证能力。",
-      "price": 680,
+      "price": 0.01,
       "difficulty": "启蒙",
       "duration": "3-4周",
       "hardware": "无需硬件（手机拍照 + 笔记本记录即可）",
@@ -1427,7 +1427,7 @@
       "level": 1,
       "domain": "basic",
       "reviewCadence": "yearly",
-      "originalPrice": 580
+      "originalPrice": 0.01
     },
     {
       "id": "TOPIC-028",
@@ -1435,7 +1435,7 @@
       "direction": "人文/城市研究",
       "institution": "研迹课题组（试点）",
       "summary": "选定一处历史街区，从建筑风格、空间格局、居民生活三个维度做一体化调查，用测绘草图、对比老照片、访谈记录建立街区的\"时光层\"档案。验证目标：完成街区变迁的完整叙事档案。训练测绘、访谈与写作的综合人文能力。",
-      "price": 780,
+      "price": 0.01,
       "difficulty": "启蒙",
       "duration": "3-4周",
       "hardware": "钢卷尺 3米 + 速写板 A3",
@@ -1460,7 +1460,7 @@
       "level": 1,
       "domain": "basic",
       "reviewCadence": "yearly",
-      "originalPrice": 580
+      "originalPrice": 0.01
     },
     {
       "id": "ART-001",
@@ -1468,7 +1468,7 @@
       "direction": "国画 · 写意花鸟",
       "institution": "研迹课题组（试点）",
       "summary": "四周完成一本四开写意花鸟册页：从笔墨基础到独立创作，每稿拍照上链形成\"草稿演进链\"，结业形成可验真的作品集档案。",
-      "price": 680,
+      "price": 0.01,
       "difficulty": "启蒙",
       "duration": "4周",
       "hardware": "自备国画工具（宣纸、毛笔、墨、颜料），无需另购套件",
@@ -1494,7 +1494,7 @@
       "level": 1,
       "domain": "applied",
       "reviewCadence": "quarterly",
-      "originalPrice": 980
+      "originalPrice": 0.01
     },
     {
       "id": "ART-002",
@@ -1502,7 +1502,7 @@
       "direction": "素描 · 结构静物",
       "institution": "研迹课题组（试点）",
       "summary": "以几何体到复杂静物为线索，四周建立结构观察方法；每张作业扫描上链，最终形成\"从第一张到最后一张\"的可见进步档案。",
-      "price": 680,
+      "price": 0.01,
       "difficulty": "启蒙",
       "duration": "4周",
       "hardware": "自备素描工具（铅笔、素描纸、橡皮），无需另购套件",
@@ -1528,7 +1528,7 @@
       "level": 1,
       "domain": "basic",
       "reviewCadence": "yearly",
-      "originalPrice": 580
+      "originalPrice": 0.01
     },
     {
       "id": "ART-003",
@@ -1536,7 +1536,7 @@
       "direction": "书法 · 楷行过渡",
       "institution": "研迹课题组（试点）",
       "summary": "以《多宝塔碑》到《圣教序》过渡为主线，四周建立每日临帖上链习惯；字迹的每一天变化都被存证链忠实记录。",
-      "price": 680,
+      "price": 0.01,
       "difficulty": "启蒙",
       "duration": "4周",
       "hardware": "自备书法工具（毛笔、宣纸、墨汁、砚台）",
@@ -1562,7 +1562,7 @@
       "level": 1,
       "domain": "basic",
       "reviewCadence": "yearly",
-      "originalPrice": 980
+      "originalPrice": 0.01
     },
     {
       "id": "LIT-001",
@@ -1570,7 +1570,7 @@
       "direction": "文学 · 短篇小说",
       "institution": "研迹课题组（试点）",
       "summary": "四周完成一篇 3000 字短篇小说：从大纲到三稿定稿，每一版手稿上链，形成\"AI 时代最硬的真迹证明\"。",
-      "price": 680,
+      "price": 0.01,
       "difficulty": "启蒙",
       "duration": "4周",
       "hardware": "无需硬件（手机或电脑写作即可）",
@@ -1596,7 +1596,7 @@
       "level": 1,
       "domain": "frontier",
       "reviewCadence": "monthly",
-      "originalPrice": 980
+      "originalPrice": 0.01
     },
     {
       "id": "LIT-002",
@@ -1604,7 +1604,7 @@
       "direction": "文学 · 现代诗",
       "institution": "研迹课题组（试点）",
       "summary": "四周写出一组原创诗歌：从仿写经典起步，到找到属于自己的语言；每次修改都留痕，灵感与推敲的全过程可回溯。",
-      "price": 680,
+      "price": 0.01,
       "difficulty": "启蒙",
       "duration": "4周",
       "hardware": "无需硬件（手机或电脑写作即可）",
@@ -1630,7 +1630,7 @@
       "level": 1,
       "domain": "applied",
       "reviewCadence": "quarterly",
-      "originalPrice": 580
+      "originalPrice": 0.01
     },
     {
       "id": "LIT-003",
@@ -1638,7 +1638,7 @@
       "direction": "文学 · 演讲与表达",
       "institution": "研迹课题组（试点）",
       "summary": "四周完成一次真实的公开演讲：写稿、改稿、背稿、登台，全程留痕——表达力档案比任何奖状都有说服力。",
-      "price": 1680,
+      "price": 0.01,
       "difficulty": "探索",
       "duration": "4周",
       "hardware": "无需硬件（手机录音即可）",
@@ -1669,7 +1669,7 @@
       "level": 2,
       "domain": "applied",
       "reviewCadence": "quarterly",
-      "originalPrice": 980
+      "originalPrice": 0.01
     },
     {
       "id": "MUS-001",
@@ -1677,7 +1677,7 @@
       "direction": "音乐 · 钢琴",
       "institution": "研迹课题组（试点）",
       "summary": "三十天每日练习录音上链（时间戳连续性无法伪造），结业举办一场家庭音乐会并形成演奏档案。",
-      "price": 680,
+      "price": 0.01,
       "difficulty": "启蒙",
       "duration": "4-5周",
       "hardware": "自备钢琴（家中已有即可）",
@@ -1703,7 +1703,7 @@
       "level": 1,
       "domain": "basic",
       "reviewCadence": "yearly",
-      "originalPrice": 980
+      "originalPrice": 0.01
     },
     {
       "id": "MUS-002",
@@ -1711,7 +1711,7 @@
       "direction": "音乐 · 古筝",
       "institution": "研迹课题组（试点）",
       "summary": "面向下次考级的四周冲刺：每日练习上链 + 考级证书数字化，形成\"练了什么、练了多少、证书可验\"的完整闭环。",
-      "price": 1680,
+      "price": 0.01,
       "difficulty": "探索",
       "duration": "4周",
       "hardware": "自备古筝（家中已有即可）",
@@ -1742,7 +1742,7 @@
       "level": 2,
       "domain": "basic",
       "reviewCadence": "yearly",
-      "originalPrice": 980
+      "originalPrice": 0.01
     },
     {
       "id": "MUS-003",
@@ -1750,7 +1750,7 @@
       "direction": "音乐 · 词曲创作",
       "institution": "研迹课题组（试点）",
       "summary": "四周完成一首原创歌曲：作词、谱曲、录制 demo，每版小样上链——原创性由此可证。",
-      "price": 2280,
+      "price": 0.01,
       "difficulty": "前沿",
       "duration": "4-6周",
       "hardware": "自备乐器 + 手机录音（可选耳机监听）",
@@ -1791,7 +1791,7 @@
       "level": 3,
       "domain": "frontier",
       "reviewCadence": "monthly",
-      "originalPrice": 1680
+      "originalPrice": 0.01
     },
     {
       "id": "SPT-001",
@@ -1799,7 +1799,7 @@
       "direction": "体育 · 游泳",
       "institution": "研迹课题组（试点）",
       "summary": "四周系统训练 50 米泳姿：每周成绩单拍照上链、训练打卡视频留痕，用数据看见自己的每一秒进步。",
-      "price": 680,
+      "price": 0.01,
       "difficulty": "启蒙",
       "duration": "4周",
       "hardware": "自备泳具（泳衣、泳镜、泳帽）",
@@ -1825,7 +1825,7 @@
       "level": 1,
       "domain": "basic",
       "reviewCadence": "yearly",
-      "originalPrice": 580
+      "originalPrice": 0.01
     },
     {
       "id": "SPT-002",
@@ -1833,7 +1833,7 @@
       "direction": "体育 · 篮球",
       "institution": "研迹课题组（试点）",
       "summary": "四周用数据管理球技：定点投篮命中率、运球计时每周上链，让\"我觉得我变强了\"变成\"数据证明我变强了\"。",
-      "price": 680,
+      "price": 0.01,
       "difficulty": "启蒙",
       "duration": "4周",
       "hardware": "自备篮球（场地就近即可）",
@@ -1859,7 +1859,7 @@
       "level": 1,
       "domain": "basic",
       "reviewCadence": "yearly",
-      "originalPrice": 580
+      "originalPrice": 0.01
     },
     {
       "id": "SPT-003",
@@ -1867,7 +1867,7 @@
       "direction": "体育 · 围棋（智力运动）",
       "institution": "研迹课题组（试点）",
       "summary": "四周完成 20 局对局与复盘：每局棋谱拍照上链，复盘笔记逐篇留痕，棋力进步全程可回溯。",
-      "price": 1680,
+      "price": 0.01,
       "difficulty": "探索",
       "duration": "4周",
       "hardware": "自备棋盘棋子（或用线上对弈平台）",
@@ -1898,7 +1898,7 @@
       "level": 2,
       "domain": "frontier",
       "reviewCadence": "monthly",
-      "originalPrice": 980
+      "originalPrice": 0.01
     }
   ],
   "banners": [
@@ -1907,7 +1907,7 @@
       "targetTopicId": "TOPIC-001",
       "title": "基于 OpenCV 与树莓派的具身智能巡检机器人底盘设计",
       "category": "科创 AI 与机器人",
-      "price": 329,
+      "price": 0.01,
       "tag": "硬核机器人",
       "imageUrl": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=80",
       "subtitle": "检测与控制逻辑跑通即可结题；完整底盘为可选扩展",
@@ -1918,7 +1918,7 @@
       "targetTopicId": "TOPIC-002",
       "title": "AI驱动的北京市门头沟区滑坡易发性智能评估与高风险区识别",
       "category": "大数据 + 地理",
-      "price": 299,
+      "price": 0.01,
       "tag": "AI 防灾减灾",
       "imageUrl": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
       "subtitle": "用 AI 给山区\"做体检\"：LightGBM 建模 + 滑坡风险地图绘制",
@@ -1929,7 +1929,7 @@
       "targetTopicId": "TOPIC-003",
       "title": "面向低碳生活的个人碳足迹AI评估与建议生成工具设计与验证",
       "category": "双碳 + 大模型",
-      "price": 269,
+      "price": 0.01,
       "tag": "小程序/LLM",
       "imageUrl": "https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=800&q=80",
       "subtitle": "开发个人碳足迹计算小程序，用小样本实验检验 AI 提示的作用",
@@ -1940,7 +1940,7 @@
       "targetTopicId": "TOPIC-004",
       "title": "多源天气预报误差对比——公开数据与实测/App预报的定量评估",
       "category": "气象数据与评估",
-      "price": 319,
+      "price": 0.01,
       "tag": "数据验证",
       "imageUrl": "https://images.unsplash.com/photo-1592210454359-9043f067919b?auto=format&fit=crop&w=800&q=80",
       "subtitle": "公开数据与预报误差的定量对比，不依赖无法复现的超大模型本地部署",

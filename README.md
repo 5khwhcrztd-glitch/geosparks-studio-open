@@ -99,6 +99,22 @@ npm run preflight:demo         # 演示档：载入 demo/closure-env.json 的虚
 npm run verify:all             # 全量自检
 ```
 
+## 关于定价：全部是占位值
+
+开源副本里**所有金额都换成了占位值**（`0.01` 元），真实定价与市场调研数据已移除：
+
+| 位置 | 内容 |
+|---|---|
+| `backend/config/pricing.js` | 服务价目、记录包阶梯、课题定价矩阵、代理封顶与门槛、线索过程奖 |
+| `topics.json` | 47 个课题的 `price` / `originalPrice` |
+| `src/mock/`、`src/demo/`、`src/pages/flow-demo/` | 界面与演示数据里展示的价格 |
+
+**比例类参数（平台抽成 8%~20%、代理佣金 8%/15%、阶梯加成等）保持原样**，因为它们是分佣规则的骨架，
+改掉会让结算逻辑失去意义。如果你的业务也需要隐藏这些比例，直接改 `pricing.js` 里的
+`PLATFORM_FEE` 与 `AGENT_COMMISSION` 即可。
+
+改完价格后可以跑 `node backend/scripts/commission-smoke.js` 验证分佣链路（35 项断言）。
+
 ## 关于演示模式
 
 `demo/` 与 `src/demo/` 里的所有数据都是**虚拟的**，只为在没有真实运营主体和支付商户资质时

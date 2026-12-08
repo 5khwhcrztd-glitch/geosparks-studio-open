@@ -14,8 +14,8 @@ import './index.scss'
 // 演示环境身份切换走 dev-login（生产环境该接口 404，全链路换成微信登录）。
 // ---------------------------------------------------------------------------
 
-const TASK_ID = 'TOPIC-010' // 绿豆水培实验 ¥780：便宜、零硬件门槛，适合演示
-const TOPIC_PRICE = 780
+const TASK_ID = 'TOPIC-010' // 绿豆水培实验（占位价）：便宜、零硬件门槛，适合演示
+const TOPIC_PRICE = 0.01   // 占位价
 
 type StepDef = {
   key: string
@@ -69,13 +69,13 @@ const DEMO_STEPS: StepDef[] = [
     }
   },
   {
-    key: 'buySvc', actor: '👨‍👩‍👧 家长', title: '购买科学家评价背书', desc: '下单 ¥899 评价背书并支付 → 服务端按 8%~20% 抽成，导师实得 80%~92%（T+3 到账）；导师服务单不计代理佣金',
+    key: 'buySvc', actor: '👨‍👩‍👧 家长', title: '购买科学家评价背书', desc: '下单评价背书并支付（占位价） → 服务端按 8%~20% 抽成，导师实得 80%~92%（T+3 到账）；导师服务单不计代理佣金',
     run: async (ctx) => {
       const dir: any = await getExpertDirectory()
       const expert = (dir?.data || dir || [])[0]
       const o: any = await createExpertServiceOrder('scientist', TASK_ID, expert?.id || undefined)
       const p: any = await payOrder(o.orderId)
-      return `背书订单 #${o.orderId} 支付成功 ¥899；分佣账目 #${p.commissionId || '已生成'}：专家得 ¥629.30（T+3）`
+      return `背书订单 #${o.orderId} 支付成功（占位价）；分佣账目 #${p.commissionId || '已生成'}：专家所得按抽成规则计算（T+3）`
     }
   },
   {

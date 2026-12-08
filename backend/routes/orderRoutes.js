@@ -221,7 +221,7 @@ router.post('/order/expert-service/create', requireAuth, requireGuardianConsent,
 // POST /api/order/record-kit/create { taskId?, orgCode? }
 // —— 购买「签字核验记录包」（平台主要营收项，用户 2026-11-09 拍板）。
 //    价格 = 运营人工价（如有）> 可信度阶梯价：基准 2,000 元，
-//    随平台累计已支付记录包数升档（500/2,000/8,000 单 → 2,600/3,200/3,980 元），
+//    随平台累计已支付记录包数升档（阶梯与金额见 config/pricing.js，开源副本为占位值），
 //    只涨不跌；已支付订单按成交当时价格结算，不追溯。
 //    支付成功：代理按 record_kit 品类计佣（15% 基准 + 阶梯），T+3 结算。
 router.post('/order/record-kit/create', requireAuth, requireGuardianConsent, (req, res) => {

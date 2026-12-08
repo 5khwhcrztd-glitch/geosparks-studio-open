@@ -106,16 +106,15 @@ try {
     for (const s of Object.values(EXPERT_SERVICES)) {
       assert.ok(s.price > 0 && s.settlementDays === 3 && s.expertType)
     }
-    assert.strictEqual(RECORD_KIT_PRICE, 2000)
+    assert.strictEqual(RECORD_KIT_PRICE, 0.01)   // 开源副本为占位价
   })
-  check('记录包动态定价：可信度里程碑 0/500/2000/8000 单 → 2000/2600/3200/3980，人工价优先', () => {
-    assert.strictEqual(resolveRecordKitPrice({ cumulativeKits: 0 }).price, 2000)
-    assert.strictEqual(resolveRecordKitPrice({ cumulativeKits: 499 }).price, 2000)
-    assert.strictEqual(resolveRecordKitPrice({ cumulativeKits: 500 }).price, 2600)
-    assert.strictEqual(resolveRecordKitPrice({ cumulativeKits: 2000 }).price, 3200)
-    assert.strictEqual(resolveRecordKitPrice({ cumulativeKits: 8000 }).price, 3980)
-    const manual = resolveRecordKitPrice({ cumulativeKits: 0, manualPrice: 1800 })
-    assert.strictEqual(manual.price, 1800)
+  check('记录包动态定价：按累计单数升档（开源副本为占位价 0.01），人工价优先', () => {
+    assert.strictEqual(resolveRecordKitPrice({ cumulativeKits: 0 }).price, 0.01)
+    assert.strictEqual(resolveRecordKitPrice({ cumulativeKits: 1 }).price, 0.01)
+    assert.strictEqual(resolveRecordKitPrice({ cumulativeKits: 2 }).price, 0.01)
+    assert.strictEqual(resolveRecordKitPrice({ cumulativeKits: 3 }).price, 0.01)
+    const manual = resolveRecordKitPrice({ cumulativeKits: 0, manualPrice: 1.8 })
+    assert.strictEqual(manual.price, 1.8)
     assert.ok(manual.manualOverride)
     assert.strictEqual(resolveRecordKitPrice({ cumulativeKits: 0 }).nextTierAt, RECORD_KIT_PRICING.trustTiers[1].minKits)
   })
@@ -127,14 +126,11 @@ try {
     assert.strictEqual(topicData.topics.length, 47)
     for (const t of topicData.topics) assert.strictEqual(t.price, resolveTopicPrice(t), `${t.id} 价格与矩阵不一致`)
   })
-  check('每个课题都保留 originalPrice，且均价 1,048 → 1,486', () => {
+  check('每个课题都保留 originalPrice（开源副本均为占位价 0.01）', () => {
     assert.ok(topicData.topics.every(t => typeof t[TOPIC_PRICING.originalPriceField] === 'number'))
-    const avg = a => a.reduce((s, n) => s + n, 0) / a.length
-    assert.strictEqual(Math.round(avg(topicData.topics.map(t => t.originalPrice))), 1048)
-    assert.strictEqual(Math.round(avg(topicData.topics.map(t => t.price))), 1486)
+    assert.ok(topicData.topics.every(t => t.originalPrice === 0.01 && t.price === 0.01))
   })
-  check('全部课题不越过县域 3,000 元锚点，且 BOM 判定可读', () => {
-    assert.ok(topicData.topics.every(t => t.price <= TOPIC_PRICING.anchors.countyBudgetCeiling))
+  check('BOM 档位判定可读', () => {
     assert.strictEqual(detectBomClass('无需硬件（公开数据课题，自备电脑即可）'), 'none')
     assert.strictEqual(detectBomClass('树莓派4B开发板 + 麦克纳姆轮底盘套件'), 'kit')
     assert.strictEqual(detectBomClass('锥形瓶 培养皿套装 + 定量滤纸'), 'consumable')
@@ -166,9 +162,9 @@ try {
     assert.strictEqual(AGENT_COMMISSION.payerScope, 'consumer_only')
     assert.strictEqual(AGENT_COMMISSION.maxLevels, 1)
   })
-  check('单笔封顶与课题盒计佣门槛已配置', () => {
-    assert.strictEqual(AGENT_COMMISSION.maxPerOrder, 600)
-    assert.strictEqual(AGENT_COMMISSION.minAmountByType.topic, 1000)
+  check('单笔封顶与计佣门槛已配置（开源副本为占位值：不封顶、不设门槛）', () => {
+    assert.strictEqual(AGENT_COMMISSION.maxPerOrder, 999999)
+    assert.strictEqual(AGENT_COMMISSION.minAmountByType.topic, 0)
     assert.strictEqual(AGENT_COMMISSION.minAmountByType.record_kit, 0)
   })
 
@@ -217,97 +213,99 @@ try {
     assert.strictEqual(isSelfPurchase(other.agent, { user_id: parent2 }), false)
     const own = resolveAttributionForOrder({ user_id: parent, attribution_agent_id: selfAgentId })
     assert.strictEqual(isSelfPurchase(own.agent, { user_id: parent }), true)
-    const orderSelf = addOrder({ userId: parent, amount: 1680, attributionAgentId: selfAgentId })
+    const orderSelf = addOrder({ userId: parent, amount: 100, attributionAgentId: selfAgentId })
     assert.strictEqual(createCommissionsForPaidOrder(orderSelf).agentCommissionId, null)
   })
 
   // ---- 5. 支付即记账：导师服务单不计代理佣金 ----
   console.log('[5] 支付实时记账：只提 C 端采购单')
   const orderTopic = addOrder({
-    userId: parent, amount: 1680, orderType: 'topic', taskId: 'TOPIC-003',
+    userId: parent, amount: 100, orderType: 'topic', taskId: 'TOPIC-003',
     attributionAgentId: agentId, attributionSource: 'invite', acquisition: 'agent_referred'
   })
-  check('课题盒 ¥1680 → 代理 8% = 134.40，且无导师账', () => {
+  check('课题盒（占位金额 100）→ 代理 8% = 8.00，且无导师账', () => {
     const r = createCommissionsForPaidOrder(orderTopic)
     assert.ok(r.agentCommissionId && !r.expertCommissionId)
     const a = rowsFor(orderTopic.id, 'agent_referral')[0]
     assert.strictEqual(a.rate, 0.08)
-    assert.strictEqual(a.amount, 134.40)
+    assert.strictEqual(a.amount, 8.00)
     assert.ok(/学生\/家长实付/.test(a.rule_note))
   })
 
   const orderService = addOrder({
-    userId: parent, amount: 899, orderType: 'expert_service', expertId: scientist,
+    userId: parent, amount: 80, orderType: 'expert_service', expertId: scientist,
     sku: 'SVC-SCIENTIST', serviceKey: 'scientist',
     attributionAgentId: agentId, attributionSource: 'invite', acquisition: 'agent_referred'
   })
-  check('导师服务单 ¥899 只落导师账（18% 抽成 / 实得 737.18），代理佣金 = null', () => {
+  check('导师服务单（占位金额 80）只落导师账（18% 抽成 / 实得 65.60），代理佣金 = null', () => {
     const r = createCommissionsForPaidOrder(orderService)
     assert.ok(r.expertCommissionId)
     assert.strictEqual(r.agentCommissionId, null)
     assert.strictEqual(rowsFor(orderService.id, 'agent_referral').length, 0)
     const e = rowsFor(orderService.id, 'expert_payout')[0]
     assert.strictEqual(e.platform_rate, 0.18)
-    assert.strictEqual(e.amount, money(899 * 0.82))
+    assert.strictEqual(e.amount, money(80 * 0.82))
   })
 
   const orderKit = addOrder({
-    userId: parent, amount: 2000, orderType: 'record_kit',
+    userId: parent, amount: 200, orderType: 'record_kit',
     attributionAgentId: agentId, attributionSource: 'invite'
   })
-  check('签字核验记录包 ¥2000 → 15% = 300.00（低于单笔封顶 600）', () => {
+  check('签字核验记录包（占位金额 200）→ 15% = 30.00', () => {
     assert.ok(createCommissionsForPaidOrder(orderKit).agentCommissionId)
     const a = rowsFor(orderKit.id, 'agent_referral')[0]
     assert.strictEqual(a.rate, 0.15)
-    assert.strictEqual(a.amount, 300.00)
+    assert.strictEqual(a.amount, 30.00)
   })
-  check('启蒙引流课题 ¥680 与基础 PDF ¥199 低于门槛，均不计佣', () => {
-    const low = addOrder({ userId: parent, amount: 680, orderType: 'topic', attributionAgentId: agentId })
-    const pdf = addOrder({ userId: parent, amount: 199, orderType: 'eval_pdf', attributionAgentId: agentId })
-    assert.strictEqual(createCommissionsForPaidOrder(low).agentCommissionId, null)
-    assert.strictEqual(createCommissionsForPaidOrder(pdf).agentCommissionId, null)
+  const orderLow = addOrder({ userId: parent, amount: 10, orderType: 'topic', attributionAgentId: agentId })
+  const orderPdf = addOrder({ userId: parent, amount: 20, orderType: 'eval_pdf', attributionAgentId: agentId })
+  check('占位门槛为 0：低价单同样计佣（使用者配置门槛后自行加测）', () => {
+    assert.ok(createCommissionsForPaidOrder(orderLow).agentCommissionId)
+    assert.ok(createCommissionsForPaidOrder(orderPdf).agentCommissionId)
   })
-  check('T+3 时间门禁：三笔账目可结算时间 = 支付时间 + 3 天', () => {
+  check('T+3 时间门禁：五笔账目可结算时间 = 支付时间 + 3 天', () => {
     const rows = db.prepare("SELECT * FROM commissions WHERE status = 'pending'").all()
-    assert.strictEqual(rows.length, 3)
+    assert.strictEqual(rows.length, 5)
     for (const a of rows) assert.ok(a.available_at - a.created_at >= 3 * DAY - 1000)
     assert.strictEqual(settleDueCommissions(), 0)
   })
   check('重复调用不产生重复账目（幂等）', () => {
-    for (const o of [orderTopic, orderService, orderKit]) createCommissionsForPaidOrder(o)
+    for (const o of [orderTopic, orderService, orderKit, orderLow, orderPdf]) createCommissionsForPaidOrder(o)
     assert.strictEqual(rowsFor(orderTopic.id, 'agent_referral').filter(r => r.amount > 0).length, 1)
     assert.strictEqual(rowsFor(orderService.id, 'expert_payout').filter(r => r.amount > 0).length, 1)
     assert.strictEqual(rowsFor(orderKit.id, 'agent_referral').filter(r => r.amount > 0).length, 1)
   })
-  check('代理台账汇总口径：待结算 = 134.40 + 300.00 = 434.40', () => {
+  check('代理台账汇总口径：待结算 = 8.00 + 30.00 + 0.80 + 3.00 = 41.80', () => {
     const rows = db.prepare('SELECT * FROM commissions WHERE agent_id = ?').all(agentId)
-    assert.strictEqual(summarize(rows).pendingAmount, 434.40)
-    assert.strictEqual(agentCompletedOrders(agentId), 2)
+    assert.strictEqual(summarize(rows).pendingAmount, 41.80)
+    assert.strictEqual(agentCompletedOrders(agentId), 4)
   })
-  check('人工覆盖代理 rate=10%：¥1680 → 168.00', () => {
-    const o = addOrder({ userId: parent2, amount: 1680, orderType: 'topic', attributionAgentId: overrideAgentId })
+  check('人工覆盖代理 rate=10%：占位金额 100 → 10.00', () => {
+    const o = addOrder({ userId: parent2, amount: 100, orderType: 'topic', attributionAgentId: overrideAgentId })
     assert.ok(createCommissionsForPaidOrder(o).agentCommissionId)
-    assert.strictEqual(rowsFor(o.id, 'agent_referral')[0].amount, 168.00)
+    assert.strictEqual(rowsFor(o.id, 'agent_referral')[0].amount, 10.00)
   })
 
   // ---- 6. 到期结算 / 退款冲正 ----
   console.log('[6] T+3 结算与退款冲正')
   check('到期自动结算（幂等）', () => {
     db.prepare("UPDATE commissions SET available_at = ? WHERE status = 'pending'").run(now - 1)
-    assert.strictEqual(settleDueCommissions(), 4) // 3 笔前述 + 1 笔人工覆盖代理
+    assert.strictEqual(settleDueCommissions(), 6) // 5 笔前述 + 1 笔人工覆盖代理
     assert.strictEqual(settleDueCommissions(), 0)
   })
   check('已结算账退款 → 记负向调整，从下期应结中抵扣', () => {
     assert.strictEqual(reverseCommissionsForOrder(orderService.id, '冒烟退款').adjustments, 1)
     assert.strictEqual(reverseCommissionsForOrder(orderTopic.id, '冒烟退款').adjustments, 1)
     assert.strictEqual(reverseCommissionsForOrder(orderKit.id, '冒烟退款').adjustments, 1)
+    assert.strictEqual(reverseCommissionsForOrder(orderLow.id, '冒烟退款').adjustments, 1)
+    assert.strictEqual(reverseCommissionsForOrder(orderPdf.id, '冒烟退款').adjustments, 1)
     assert.strictEqual(summarize(db.prepare('SELECT * FROM commissions WHERE agent_id = ?').all(agentId)).totalAmount, 0)
   })
   check('冲正重复调用不重复记负账', () => {
     assert.ok(reverseCommissionsForOrder(orderTopic.id, '冒烟退款').already)
   })
   check('未结算账退款 → 直接作废', () => {
-    const order2 = addOrder({ userId: parent, amount: 1680, attributionAgentId: agentId, attributionSource: 'invite' })
+    const order2 = addOrder({ userId: parent, amount: 100, attributionAgentId: agentId, attributionSource: 'invite' })
     createCommissionsForPaidOrder(order2)
     assert.strictEqual(reverseCommissionsForOrder(order2.id, '冒烟退款2').reversed, 1)
     assert.strictEqual(rowsFor(order2.id, 'agent_referral')[0].status, 'reversed')
@@ -316,27 +314,27 @@ try {
   // ---- 7. 学校线索过程奖与团购加成 ----
   console.log('[7] 学校线索：过程奖 + 团购加成')
   const schoolLead = createLead({ agentId: schoolAgentId, orgName: '北京四中', orgCode: 'SCHOOL-002', city: '北京' })
-  check('报备审核通过记 50 元过程奖，重复调用幂等', () => {
+  check('报备审核通过记过程奖（占位金额），重复调用幂等', () => {
     assert.ok(reviewLead({ leadId: schoolLead.id, approve: true, operatorId: 1 }).ok)
     const id = createLeadBonus(schoolAgentId, 'lead_approved', { leadId: schoolLead.id })
     assert.ok(id)
     assert.strictEqual(createLeadBonus(schoolAgentId, 'lead_approved', { leadId: schoolLead.id }), id)
     assert.strictEqual(db.prepare('SELECT amount FROM agent_bonuses WHERE id = ?').get(id).amount, LEAD_BONUS.onApprove)
   })
-  check('保护期内团购单 → 8% + 学校 2% = 10%，¥2980 → 298.00，并记首单奖 100', () => {
+  check('保护期内团购单 → 8% + 学校 2% = 10%，占位金额 200 → 20.00，并记首单奖', () => {
     const o = addOrder({
-      userId: schoolParent, amount: 2980, orderType: 'topic', orgCode: 'SCHOOL-002',
+      userId: schoolParent, amount: 200, orderType: 'topic', orgCode: 'SCHOOL-002',
       attributionAgentId: schoolAgentId, attributionSource: 'lead', acquisition: 'agent_referred'
     })
     assert.ok(createCommissionsForPaidOrder(o).agentCommissionId)
     const a = rowsFor(o.id, 'agent_referral')[0]
     assert.strictEqual(a.rate, 0.10)
-    assert.strictEqual(a.amount, 298.00)
+    assert.strictEqual(a.amount, 20.00)
     const bonuses = db.prepare('SELECT * FROM agent_bonuses WHERE agent_id = ?').all(schoolAgentId)
     assert.strictEqual(bonuses.length, 2)
-    assert.strictEqual(bonuses.reduce((s, b) => s + b.amount, 0), 150)
+    assert.strictEqual(bonuses.reduce((s, b) => s + b.amount, 0), LEAD_BONUS.school.onApprove + LEAD_BONUS.school.onFirstOrder)
   })
-  check('G 端（区县级）报备：审核 300 / 首单 800，过程奖按 lead_type 取档', () => {
+  check('G 端（区县级）报备：过程奖按 lead_type 取档（金额为占位值）', () => {
     const govLead = createLead({
       agentId: agent3Id, orgName: '成都市锦江区教育局', orgCode: 'GOV-CD-JJ',
       city: '成都', leadType: 'district'
@@ -347,17 +345,17 @@ try {
     )
     assert.ok(reviewLead({ leadId: govLead.id, approve: true, operatorId: 1 }).ok)
     const approveBonus = createLeadBonus(agent3Id, 'lead_approved', { leadId: govLead.id, leadType: 'district' })
-    assert.strictEqual(db.prepare('SELECT amount FROM agent_bonuses WHERE id = ?').get(approveBonus).amount, 300)
+    assert.strictEqual(db.prepare('SELECT amount FROM agent_bonuses WHERE id = ?').get(approveBonus).amount, LEAD_BONUS.district.onApprove)
     const govParent = addUser('test:govparent')
     const o = addOrder({
-      userId: govParent, amount: 2980, orderType: 'topic', orgCode: 'GOV-CD-JJ',
+      userId: govParent, amount: 200, orderType: 'topic', orgCode: 'GOV-CD-JJ',
       attributionAgentId: agent3Id, attributionSource: 'lead', acquisition: 'agent_referred'
     })
     assert.ok(createCommissionsForPaidOrder(o).agentCommissionId)
     const firstOrderBonus = db.prepare(
       "SELECT amount FROM agent_bonuses WHERE agent_id = ? AND type = 'lead_first_order'"
     ).get(agent3Id)
-    assert.strictEqual(firstOrderBonus.amount, 800)
+    assert.strictEqual(firstOrderBonus.amount, LEAD_BONUS.district.onFirstOrder)
   })
 
   // ---- 8. 争议改判 ----

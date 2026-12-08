@@ -25,19 +25,19 @@ export const demoExperts = [
     id: 'demo-e1',
     nickname: '陈老师',
     expertType: 'scientist',
-    services: [{ key: 'scientist', label: '退休科学家 · 权威背书签章', price: 899 }]
+    services: [{ key: 'scientist', label: '退休科学家 · 权威背书签章', price: 0.01 }]
   },
   {
     id: 'demo-e2',
     nickname: '林博士',
     expertType: 'phd',
-    services: [{ key: 'phd', label: '海归博士 · 1v1 科研指导（45 分钟）', price: 399 }]
+    services: [{ key: 'phd', label: '海归博士 · 1v1 科研指导（45 分钟）', price: 0.01 }]
   },
   {
     id: 'demo-e3',
     nickname: '周老师',
     expertType: 'scientist',
-    services: [{ key: 'scientist', label: '退休科学家 · 权威背书签章', price: 899 }]
+    services: [{ key: 'scientist', label: '退休科学家 · 权威背书签章', price: 0.01 }]
   }
 ]
 
@@ -167,25 +167,25 @@ export const demoAgentOverview: any = {
 
 export const demoAgentLedger: any[] = [
   {
-    id: 1, order_id: 8801, order_type: 'topic', gross: 2280, rate: 0.08, amount: 182.4,
+    id: 1, order_id: 8801, order_type: 'topic', gross: 0.01, rate: 0.08, amount: 0.01,
     attribution_source: 'invite', status: 'settled',
     created_at: Date.now() - 86400000 * 9, available_at: Date.now() - 86400000 * 6, settled_at: Date.now() - 86400000 * 6,
     rule_note: '基础档 8%（邀请码首触归属）'
   },
   {
-    id: 2, order_id: 8812, order_type: 'record_kit', gross: 980, rate: 0.15, amount: 147,
+    id: 2, order_id: 8812, order_type: 'record_kit', gross: 0.01, rate: 0.15, amount: 0.01,
     attribution_source: 'lead', status: 'settled',
     created_at: Date.now() - 86400000 * 5, available_at: Date.now() - 86400000 * 2, settled_at: Date.now() - 86400000 * 2,
     rule_note: '学校报备保护期内团购单 15%'
   },
   {
-    id: 3, order_id: 8827, order_type: 'topic', gross: 1980, rate: 0.1, amount: 198,
+    id: 3, order_id: 8827, order_type: 'topic', gross: 0.01, rate: 0.1, amount: 0.01,
     attribution_source: 'invite', status: 'pending',
     created_at: Date.now() - 86400000 * 2, available_at: Date.now() + 86400000,
     rule_note: '累计成交 5 单以上 +2 点 → 10%'
   },
   {
-    id: 4, order_id: 8831, order_type: 'expert_service', gross: 899, rate: 0, amount: 0,
+    id: 4, order_id: 8831, order_type: 'expert_service', gross: 0.01, rate: 0, amount: 0.01,
     attribution_source: 'invite', status: 'pending',
     created_at: Date.now() - 86400000, available_at: Date.now() + 86400000 * 2,
     rule_note: '导师服务单不计代理佣金（口径见计佣规则）'
@@ -212,7 +212,7 @@ export const demoBanners = [
     title: "基于 OpenCV 与树莓派的具身智能巡检机器人底盘设计",
     subtitle: "树莓派 + 开源 YOLOv8：完成\"感知—决策—运动\"完整工程闭环",
     coverImg: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=80",
-    price: "¥ 2280.00"
+    price: "¥ 0.01"
   },
   {
     id: "banner-2",
@@ -223,7 +223,7 @@ export const demoBanners = [
     title: "AI驱动的北京市门头沟区滑坡易发性智能评估与高风险区识别",
     subtitle: "用 AI 给山区\"做体检\"：LightGBM 建模 + 滑坡风险地图绘制",
     coverImg: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
-    price: "¥ 1980.00"
+    price: "¥ 0.01"
   },
   {
     id: "banner-3",
@@ -234,7 +234,7 @@ export const demoBanners = [
     title: "面向低碳生活的个人碳足迹 AI 评估与建议生成工具",
     subtitle: "开发个人碳足迹计算小程序，用小样本实验检验 AI 提示的作用",
     coverImg: "https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=800&q=80",
-    price: "¥ 1680.00"
+    price: "¥ 0.01"
   },
   {
     id: "banner-4",
@@ -245,6 +245,6 @@ export const demoBanners = [
     title: "AI 气象大模型本地部署与校园预报实践",
     subtitle: "笔记本部署 Pangu-Weather 开源大模型，双基准定量评估预报精度",
     coverImg: "https://images.unsplash.com/photo-1592210454359-9043f067919b?auto=format&fit=crop&w=800&q=80",
-    price: "¥ 2080.00"
+    price: "¥ 0.01"
   }
 ]
