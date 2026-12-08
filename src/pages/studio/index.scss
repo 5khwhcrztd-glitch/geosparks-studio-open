@@ -1,0 +1,527 @@
+/* ==========================================================================
+   GeoSparks Studio (研迹) - 造物 BUILD 工作台 · Mission Control 风格
+   与首页同一套设计语言：深空底色 + HUD 切角卡片 + 终端元素 + 霓虹青发光
+   ========================================================================== */
+
+.studio-container {
+  min-height: 100vh;
+  background-color: #04060d;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-sizing: border-box;
+
+  /* 深空网格底纹 + 顶部光晕 */
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      linear-gradient(rgba(34, 211, 238, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34, 211, 238, 0.035) 1px, transparent 1px);
+    background-size: 44rpx 44rpx;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &::after {
+    content: '';
+    position: fixed;
+    top: -140rpx; left: 50%;
+    width: 640rpx; height: 380rpx;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(34, 211, 238, 0.12) 0%, rgba(16, 185, 129, 0.07) 45%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ======================================================================
+     HUD 吸顶栏
+     ====================================================================== */
+  .hud-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: calc(16rpx + env(safe-area-inset-top, 0px)) 24rpx 14rpx 24rpx;
+    background: rgba(4, 6, 13, 0.82);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(34, 211, 238, 0.22);
+    box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.55);
+
+    .hud-left {
+      display: flex;
+      align-items: center;
+      gap: 10rpx;
+
+      .hud-icon { font-size: 28rpx; }
+
+      .hud-mod {
+        font-size: 24rpx;
+        font-weight: 800;
+        color: #f8fafc;
+        font-family: Menlo, Consolas, monospace;
+        letter-spacing: 2rpx;
+      }
+    }
+
+    .dev-status {
+      display: flex;
+      align-items: center;
+      gap: 8rpx;
+
+      .pulse-dot {
+        width: 12rpx;
+        height: 12rpx;
+        border-radius: 50%;
+        background: #34d399;
+        box-shadow: 0 0 12rpx #34d399;
+        animation: yj-pulse 1.6s ease-in-out infinite;
+      }
+
+      .dev-text {
+        font-size: 18rpx;
+        color: #34d399;
+        font-family: Menlo, Consolas, monospace;
+        letter-spacing: 2rpx;
+        font-weight: 700;
+      }
+    }
+  }
+
+  .studio-scroll {
+    flex: 1;
+    height: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .content-wrapper {
+    padding: 24rpx;
+    display: flex;
+    flex-direction: column;
+    gap: 26rpx;
+  }
+
+  /* ----------------------------------------------------------------------
+     Hero：终端会话行（紧凑）
+     ---------------------------------------------------------------------- */
+  .build-hero {
+    padding: 20rpx 8rpx 0 8rpx;
+    display: flex;
+    flex-direction: column;
+    gap: 10rpx;
+
+    .sys-line {
+      font-size: 20rpx;
+      color: #22d3ee;
+      font-family: Menlo, Consolas, monospace;
+      font-weight: 800;
+      letter-spacing: 2rpx;
+    }
+
+    .build-title {
+      font-size: 42rpx;
+      font-weight: 900;
+      color: #f8fafc;
+      letter-spacing: 2rpx;
+    }
+
+    .build-slogan {
+      font-size: 22rpx;
+      color: #94a3b8;
+      line-height: 1.6;
+      border-left: 4rpx solid #22d3ee;
+      padding-left: 14rpx;
+    }
+  }
+
+  /* ----------------------------------------------------------------------
+     01 当前履约项目：active mission 卡
+     ---------------------------------------------------------------------- */
+  .mission-card {
+    position: relative;
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.08), rgba(4, 6, 13, 0.6));
+    border: 1px solid rgba(34, 211, 238, 0.4);
+    clip-path: polygon(0 0, calc(100% - 22rpx) 0, 100% 22rpx, 100% 100%, 22rpx 100%, 0 calc(100% - 22rpx));
+    padding: 22rpx 24rpx;
+    display: flex;
+    flex-direction: column;
+    gap: 8rpx;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 26rpx; height: 26rpx;
+      border-top: 2px solid #22d3ee;
+      border-left: 2px solid #22d3ee;
+      opacity: 0.55;
+    }
+
+    .mission-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .mission-no {
+        font-size: 18rpx;
+        color: #22d3ee;
+        font-family: Menlo, Consolas, monospace;
+        font-weight: 800;
+        letter-spacing: 2rpx;
+      }
+
+      .mission-link {
+        font-size: 20rpx;
+        color: #22d3ee;
+        font-family: Menlo, Consolas, monospace;
+        font-weight: 700;
+      }
+    }
+
+    .mission-label {
+      font-size: 20rpx;
+      color: #67e8f9;
+      font-weight: 600;
+    }
+
+    .mission-val {
+      font-size: 26rpx;
+      color: #f8fafc;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .mission-meter {
+      margin-top: 10rpx;
+      height: 8rpx;
+      background: rgba(34, 211, 238, 0.12);
+      border-radius: 4rpx;
+      overflow: hidden;
+
+      .meter-fill {
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(90deg, #22d3ee, #67e8f9);
+        box-shadow: 0 0 12rpx rgba(34, 211, 238, 0.6);
+        border-radius: 4rpx;
+      }
+    }
+
+    .mission-progress {
+      font-size: 18rpx;
+      color: #94a3b8;
+      font-family: Menlo, Consolas, monospace;
+    }
+  }
+
+  /* ----------------------------------------------------------------------
+     通用 HUD 面板卡（02 / 03 / 04）
+     ---------------------------------------------------------------------- */
+  .panel-card {
+    position: relative;
+    background: #0a0f1c;
+    border: 1px solid #1e293b;
+    clip-path: polygon(0 0, calc(100% - 22rpx) 0, 100% 22rpx, 100% 100%, 22rpx 100%, 0 calc(100% - 22rpx));
+    padding: 24rpx;
+    display: flex;
+    flex-direction: column;
+    gap: 10rpx;
+
+    &.accent-cyan {
+      border-color: rgba(34, 211, 238, 0.35);
+      color: #22d3ee;
+    }
+
+    &.accent-purple {
+      border-color: rgba(168, 85, 247, 0.4);
+      color: #a855f7;
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 26rpx; height: 26rpx;
+      border-top: 2px solid currentColor;
+      border-left: 2px solid currentColor;
+      opacity: 0.55;
+    }
+
+    .panel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .panel-no {
+        font-size: 18rpx;
+        font-family: Menlo, Consolas, monospace;
+        font-weight: 800;
+        letter-spacing: 2rpx;
+        opacity: 0.85;
+      }
+
+      .panel-icon { font-size: 30rpx; }
+    }
+
+    .panel-title {
+      font-size: 28rpx;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .panel-desc {
+      font-size: 21rpx;
+      color: #94a3b8;
+      line-height: 1.6;
+    }
+
+    /* 终端日志块 */
+    .term-log {
+      background: #020409;
+      border: 1px solid rgba(34, 211, 238, 0.18);
+      border-radius: 8rpx;
+      padding: 14rpx 16rpx;
+      margin-top: 4rpx;
+      position: relative;
+      overflow: hidden;
+
+      .term-line {
+        font-size: 19rpx;
+        font-family: Menlo, Consolas, monospace;
+        display: block;
+        line-height: 1.7;
+
+        &.ok { color: #34d399; }
+      }
+    }
+
+    .panel-cta {
+      margin-top: 4rpx;
+      font-size: 20rpx;
+      color: #22d3ee;
+      font-family: Menlo, Consolas, monospace;
+      font-weight: 700;
+      letter-spacing: 1rpx;
+      align-self: flex-end;
+    }
+
+    .btn-review {
+      margin-top: 8rpx;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(88, 28, 135, 0.45));
+      border: 1px solid rgba(168, 85, 247, 0.6);
+      color: #e9d5ff;
+      font-size: 23rpx;
+      font-weight: 700;
+      border-radius: 8rpx;
+      padding: 14rpx 0;
+      line-height: 1.5;
+    }
+  }
+
+  /* ----------------------------------------------------------------------
+     04 结算卡
+     ---------------------------------------------------------------------- */
+  .settle-card {
+    position: relative;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(4, 6, 13, 0.6));
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    clip-path: polygon(0 0, calc(100% - 22rpx) 0, 100% 22rpx, 100% 100%, 22rpx 100%, 0 calc(100% - 22rpx));
+    padding: 24rpx;
+    display: flex;
+    flex-direction: column;
+    gap: 12rpx;
+    color: #34d399;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 26rpx; height: 26rpx;
+      border-top: 2px solid #34d399;
+      border-left: 2px solid #34d399;
+      opacity: 0.55;
+    }
+
+    .panel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .panel-no {
+        font-size: 18rpx;
+        color: #34d399;
+        font-family: Menlo, Consolas, monospace;
+        font-weight: 800;
+        letter-spacing: 2rpx;
+      }
+
+      .panel-icon { font-size: 30rpx; }
+    }
+
+    .btn-settle {
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #ecfdf5;
+      font-size: 25rpx;
+      font-weight: 800;
+      border-radius: 8rpx;
+      padding: 18rpx 0;
+      border: none;
+      line-height: 1.5;
+      box-shadow: 0 0 24rpx rgba(16, 185, 129, 0.35);
+    }
+  }
+
+  /* ----------------------------------------------------------------------
+     弹窗（HUD 风格）
+     ---------------------------------------------------------------------- */
+  .modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(2, 4, 9, 0.88);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    padding: 20rpx;
+    box-sizing: border-box;
+  }
+
+  .hud-modal-box {
+    background: #0a0f1c;
+    border: 1px solid rgba(34, 211, 238, 0.35);
+    clip-path: polygon(0 0, calc(100% - 24rpx) 0, 100% 24rpx, 100% 100%, 24rpx 100%, 0 calc(100% - 24rpx));
+    width: 100%;
+    max-width: 700rpx;
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    padding: 28rpx;
+    box-sizing: border-box;
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(34, 211, 238, 0.2);
+      padding-bottom: 16rpx;
+      margin-bottom: 18rpx;
+
+      .m-title {
+        font-size: 25rpx;
+        font-weight: 800;
+        color: #22d3ee;
+        font-family: Menlo, Consolas, monospace;
+      }
+
+      .close-btn { font-size: 32rpx; color: #94a3b8; padding: 0 8rpx; }
+    }
+
+    .modal-list { flex: 1; height: 0; }
+
+    .m-card {
+      background: #0d1424;
+      border: 1px solid #1e293b;
+      border-left: 3px solid #22d3ee;
+      border-radius: 10rpx;
+      padding: 20rpx;
+      margin-bottom: 20rpx;
+      display: flex;
+      flex-direction: column;
+      gap: 8rpx;
+
+      &.accent-purple { border-left-color: #a855f7; }
+
+      .m-name {
+        font-size: 25rpx;
+        font-weight: 800;
+        color: #f8fafc;
+      }
+
+      .m-desc {
+        font-size: 20rpx;
+        color: #94a3b8;
+        line-height: 1.5;
+      }
+
+      .m-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid #1e293b;
+        padding-top: 12rpx;
+        margin-top: 4rpx;
+
+        .m-price {
+          font-size: 22rpx;
+          color: #34d399;
+          font-weight: 800;
+          font-family: Menlo, Consolas, monospace;
+        }
+      }
+
+      .btn-m-action {
+        background: rgba(34, 211, 238, 0.15);
+        border: 1px solid rgba(34, 211, 238, 0.55);
+        color: #67e8f9;
+        font-size: 20rpx;
+        font-weight: 700;
+        padding: 8rpx 18rpx;
+        border-radius: 6rpx;
+        margin: 0;
+        line-height: 1.5;
+      }
+    }
+
+    /* 串口终端屏 */
+    .serial-screen {
+      flex: 1;
+      height: 0;
+      background: #020409;
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      border-radius: 8rpx;
+      padding: 18rpx;
+      overflow: hidden;
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: repeating-linear-gradient(0deg, transparent 0, transparent 6rpx, rgba(52, 211, 153, 0.025) 7rpx);
+        pointer-events: none;
+      }
+
+      .serial-text {
+        color: #34d399;
+        font-size: 20rpx;
+        font-family: Menlo, Consolas, monospace;
+        line-height: 1.8;
+        display: block;
+      }
+    }
+
+    .btn-m-close {
+      margin-top: 16rpx;
+      background: #1e293b;
+      color: #cbd5e1;
+      font-size: 23rpx;
+      border-radius: 8rpx;
+      border: none;
+      line-height: 1.5;
+    }
+  }
+}
+
+/* ======================================================================
+   动画
+   ====================================================================== */
+@keyframes yj-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.82); }
+}

@@ -1,0 +1,452 @@
+// 代理专属账户：沿用全站深色 HUD 视觉，但文案与入口都保持克制
+page {
+  background: #0b0f19;
+}
+
+.ap-container {
+  min-height: 100vh;
+  background: #0b0f19;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ap-topbar {
+  height: 88rpx;
+  flex-shrink: 0;
+  padding: 0 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1rpx solid rgba(56, 189, 248, 0.16);
+}
+
+.ap-top-left {
+  display: flex;
+  align-items: center;
+}
+
+.ap-logo {
+  color: #38bdf8;
+  font-size: 34rpx;
+  margin-right: 12rpx;
+}
+
+.ap-mod {
+  color: #94a3b8;
+  font-size: 24rpx;
+  letter-spacing: 3rpx;
+}
+
+.ap-refresh {
+  color: #38bdf8;
+  font-size: 24rpx;
+  padding: 8rpx 20rpx;
+  border: 1rpx solid rgba(56, 189, 248, 0.4);
+  border-radius: 999rpx;
+}
+
+.ap-scroll {
+  flex: 1;
+  height: calc(100vh - 88rpx);
+}
+
+.ap-content {
+  padding: 32rpx 28rpx 80rpx;
+}
+
+.ap-loading {
+  display: block;
+  padding: 120rpx 0;
+  text-align: center;
+  color: #64748b;
+  font-size: 26rpx;
+}
+
+// ---------- 登录 ----------
+.ap-login {
+  padding: 80rpx 48rpx;
+}
+
+.ap-login-title {
+  display: block;
+  font-size: 42rpx;
+  font-weight: 600;
+  color: #f1f5f9;
+  margin-bottom: 16rpx;
+}
+
+.ap-login-sub {
+  display: block;
+  font-size: 24rpx;
+  color: #94a3b8;
+  line-height: 1.7;
+  margin-bottom: 56rpx;
+}
+
+.ap-label {
+  display: block;
+  font-size: 24rpx;
+  color: #94a3b8;
+  margin: 28rpx 0 12rpx;
+}
+
+.ap-input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 88rpx;
+  padding: 0 24rpx;
+  background: rgba(30, 41, 59, 0.6);
+  border: 1rpx solid rgba(148, 163, 184, 0.22);
+  border-radius: 14rpx;
+  color: #f1f5f9;
+  font-size: 28rpx;
+  margin-bottom: 8rpx;
+}
+
+.ap-btn {
+  margin-top: 48rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  background: #38bdf8;
+  color: #08121f;
+  font-size: 28rpx;
+  font-weight: 600;
+  border-radius: 14rpx;
+  border: none;
+}
+
+.ap-btn.busy {
+  opacity: 0.6;
+}
+
+.ap-login-foot {
+  display: block;
+  margin-top: 32rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: #475569;
+}
+
+// ---------- 概览 ----------
+.ap-hero {
+  padding: 8rpx 0 28rpx;
+}
+
+.ap-eyebrow {
+  display: block;
+  font-size: 22rpx;
+  color: #38bdf8;
+  letter-spacing: 2rpx;
+  margin-bottom: 12rpx;
+}
+
+.ap-hi {
+  display: block;
+  font-size: 44rpx;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.ap-region {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #cbd5e1;
+}
+
+.ap-note {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 22rpx;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.ap-stats {
+  display: flex;
+  margin: 12rpx 0 24rpx;
+}
+
+.ap-stat {
+  flex: 1;
+  margin-right: 14rpx;
+  padding: 24rpx 16rpx;
+  background: rgba(30, 41, 59, 0.55);
+  border: 1rpx solid rgba(148, 163, 184, 0.14);
+  border-radius: 16rpx;
+}
+
+.ap-stat:last-child {
+  margin-right: 0;
+}
+
+.ap-stat-l {
+  display: block;
+  font-size: 22rpx;
+  color: #94a3b8;
+}
+
+.ap-stat-v {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.ap-stat-v.amber { color: #fbbf24; }
+.ap-stat-v.green { color: #34d399; }
+
+.ap-live {
+  display: flex;
+  align-items: flex-start;
+  padding: 20rpx 22rpx;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1rpx solid rgba(56, 189, 248, 0.2);
+  border-radius: 14rpx;
+  margin-bottom: 28rpx;
+}
+
+.ap-live-dot {
+  color: #34d399;
+  font-size: 20rpx;
+  margin-right: 12rpx;
+  margin-top: 4rpx;
+}
+
+.ap-live-txt {
+  flex: 1;
+  font-size: 22rpx;
+  color: #bae6fd;
+  line-height: 1.6;
+}
+
+// ---------- 卡片 ----------
+.ap-card {
+  padding: 28rpx;
+  background: rgba(30, 41, 59, 0.55);
+  border: 1rpx solid rgba(148, 163, 184, 0.16);
+  border-radius: 18rpx;
+  margin-bottom: 32rpx;
+}
+
+.ap-card-t {
+  display: block;
+  font-size: 26rpx;
+  color: #cbd5e1;
+  margin-bottom: 20rpx;
+}
+
+.ap-code-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.ap-code {
+  font-size: 44rpx;
+  font-weight: 700;
+  letter-spacing: 4rpx;
+  color: #38bdf8;
+}
+
+.ap-scene {
+  font-size: 26rpx;
+  color: #e2e8f0;
+}
+
+.ap-copy {
+  font-size: 22rpx;
+  color: #38bdf8;
+  padding: 8rpx 20rpx;
+  border: 1rpx solid rgba(56, 189, 248, 0.4);
+  border-radius: 999rpx;
+}
+
+.ap-hint {
+  display: block;
+  font-size: 21rpx;
+  color: #64748b;
+  line-height: 1.6;
+  margin: 10rpx 0 18rpx;
+}
+
+// ---------- Tab / 列表 ----------
+.ap-tabs {
+  display: flex;
+  border-bottom: 1rpx solid rgba(148, 163, 184, 0.18);
+  margin-bottom: 20rpx;
+}
+
+.ap-tab {
+  flex: 1;
+  text-align: center;
+  padding: 22rpx 0;
+  font-size: 25rpx;
+  color: #64748b;
+}
+
+.ap-tab.on {
+  color: #38bdf8;
+  border-bottom: 3rpx solid #38bdf8;
+}
+
+.ap-list {
+  padding-bottom: 20rpx;
+}
+
+.ap-empty {
+  display: block;
+  padding: 60rpx 20rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+.ap-privacy {
+  display: block;
+  font-size: 21rpx;
+  color: #64748b;
+  line-height: 1.6;
+  margin-bottom: 20rpx;
+}
+
+.ap-item {
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  background: rgba(30, 41, 59, 0.45);
+  border: 1rpx solid rgba(148, 163, 184, 0.12);
+  border-radius: 14rpx;
+}
+
+.ap-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ap-item-title {
+  flex: 1;
+  font-size: 26rpx;
+  color: #e2e8f0;
+  margin-right: 12rpx;
+}
+
+.ap-status {
+  font-size: 20rpx;
+  padding: 6rpx 14rpx;
+  border-radius: 999rpx;
+  flex-shrink: 0;
+}
+
+.st-pending { color: #fbbf24; background: rgba(251, 191, 36, 0.12); }
+.st-settled { color: #34d399; background: rgba(52, 211, 153, 0.12); }
+.st-reversed { color: #94a3b8; background: rgba(148, 163, 184, 0.12); }
+
+.ap-item-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18rpx;
+}
+
+.ap-item-k {
+  font-size: 22rpx;
+  color: #94a3b8;
+  flex: 1;
+}
+
+.ap-amount {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #34d399;
+  flex-shrink: 0;
+}
+
+.ap-amount.neg { color: #f87171; }
+
+.ap-item-foot {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 21rpx;
+  color: #64748b;
+}
+
+.ap-item-rule {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 20rpx;
+  color: #475569;
+  line-height: 1.5;
+}
+
+// ---------- 报备表单 ----------
+.ap-form {
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  background: rgba(30, 41, 59, 0.55);
+  border: 1rpx solid rgba(148, 163, 184, 0.16);
+  border-radius: 16rpx;
+}
+
+.ap-form .ap-input {
+  margin-bottom: 16rpx;
+}
+
+.ap-form .ap-btn {
+  margin-top: 12rpx;
+}
+
+.ap-foot {
+  display: block;
+  margin: 36rpx 0 20rpx;
+  font-size: 21rpx;
+  color: #475569;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.ap-logout {
+  height: 76rpx;
+  line-height: 76rpx;
+  background: transparent;
+  color: #64748b;
+  font-size: 24rpx;
+  border: 1rpx solid rgba(148, 163, 184, 0.24);
+  border-radius: 12rpx;
+}
+
+// 报备类型选择（单校 / 区县教育局）：G 端过程奖加倍的前端入口
+.ap-type-row {
+  display: flex;
+  gap: 16rpx;
+  margin: 18rpx 0 4rpx;
+}
+
+.ap-type {
+  flex: 1;
+  text-align: center;
+  padding: 14rpx 10rpx;
+  font-size: 22rpx;
+  color: #475569;
+  background: rgba(148, 163, 184, 0.1);
+  border: 1rpx solid rgba(148, 163, 184, 0.28);
+  border-radius: 12rpx;
+}
+
+.ap-type.on {
+  color: #0f766e;
+  background: rgba(13, 148, 136, 0.1);
+  border-color: rgba(13, 148, 136, 0.5);
+  font-weight: 600;
+}
+
+/* 演示登录按钮：仅开发/演示构建渲染（DEV_TOOLS_ENABLED），生产包里不存在 */
+.ap-btn.demo-btn {
+  margin-top: 16rpx;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1rpx solid rgba(56, 189, 248, 0.45);
+  color: #38bdf8;
+}

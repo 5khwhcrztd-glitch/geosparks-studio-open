@@ -1,0 +1,91 @@
+// 通用样式片段：从浅空版全局样式抽出（2026-11-07 恢复两页时引入）
+// 页面级引入，只在引入它的页面生效，不影响旧版深空设计的全局样式。
+@import '../../styles/minimal-common.scss';
+
+// 专家工作台：待背书列表 + 分佣台账 + 背书面板
+// 通用列表/面板样式在 app.scss，本文件只保留本页细节。
+
+.ew-scroll {
+  height: 100vh;
+}
+
+.ew-arrow {
+  font-size: 34rpx;
+  color: var(--ink-3);
+  margin-left: 14rpx;
+  line-height: 1;
+}
+
+.ew-ledger {
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 24rpx;
+}
+
+.ew-ledger-cell {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  border-left: 1rpx solid var(--line);
+  padding-left: 26rpx;
+}
+
+.ew-ledger-cell:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.ew-ledger-num {
+  font-size: 46rpx;
+  font-weight: 600;
+  color: var(--ink-0);
+  line-height: 1.15;
+  letter-spacing: -0.6rpx;
+}
+
+.ew-ledger-cap {
+  font-size: 22rpx;
+  color: var(--ink-3);
+  margin-top: 8rpx;
+  letter-spacing: 1rpx;
+}
+
+.ew-list {
+  margin-top: 8rpx;
+}
+
+.ew-rule {
+  display: block;
+  font-size: 21rpx;
+  line-height: 1.7;
+  color: var(--ink-3);
+  margin-top: 18rpx;
+}
+
+.ew-target {
+  display: block;
+  font-size: 23rpx;
+  color: var(--ink-3);
+  margin: 12rpx 0 16rpx;
+}
+
+.ew-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  height: 260rpx;
+  padding: 24rpx;
+  border-radius: var(--r-md);
+  border: 1rpx solid var(--line);
+  background-color: rgba(255, 255, 255, 0.04);
+  color: var(--ink-1);
+  font-size: 26rpx;
+  line-height: 1.7;
+}
+
+.sheet-btn {
+  margin-top: 24rpx;
+}
+
+.ew-foot {
+  height: 100rpx;
+}

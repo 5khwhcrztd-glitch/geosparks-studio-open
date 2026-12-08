@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "name": "研迹 · 全链路闭环虚拟数据",
+    "version": "1.0.0",
+    "date": "2026-11-10",
+    "demoOnly": true,
+    "purpose": "给合伙人看「每个环节都真实跑通」用的演示数据。所有姓名、机构、凭证均为虚拟值，绝不用于上线。",
+    "isolation": "数据落在独立 DATA_DIR（backend/data/closure-demo/），与开发库、生产库物理隔离；npm run closure:reset 可一键重置。",
+    "howItWorks": "scripts/closure-e2e.mjs 读取本文件，通过真实 HTTP 请求逐环节写入后端，并对每一步的响应、状态迁移、数据库落库结果做断言。报告里的证据都是真请求的结果，不是页面 mock。",
+    "honesty": "虚拟数据只用于证明链路自洽，不冒充真实签字、真实交易或真实学生成果。上线前 8 类真值必须由运营方补齐，见 pendingReplacement。"
+  },
+  "actors": {
+    "student": {
+      "username": "闭环演示学生",
+      "role": "student",
+      "displayName": "学员009（脱敏）",
+      "guardianConsent": { "policyVersion": "1.0.0", "note": "由服务端闸门登记，前端传任何字段都绕不过" }
+    },
+    "signer": {
+      "username": "闭环演示签字人",
+      "role": "expert",
+      "expertType": "scientist",
+      "displayName": "演示签字人 · 材料核对（虚拟）",
+      "note": "这是虚拟签字人，用来演示签名如何与档案绑定、如何被外部查验；上线前必须换成一位愿意真实署名的科学家，否则信任闭环的分子为 0。",
+      "remuneration": "本演示链路中签字人未从被验收方取酬（U4 红线）"
+    },
+    "verifier": {
+      "name": "演示中学 · 综评材料审核（虚拟）",
+      "type": "school",
+      "note": "被采信方核对后回写核验回执，这是信任闭环的回流点"
+    },
+    "secondVerifier": {
+      "name": "演示第三方核验（虚拟）",
+      "type": "third_party"
+    }
+  },
+  "topic": {
+    "taskId": "TOPIC-010",
+    "title": "声音魔法师——声波频率对种子萌发与水培蔬菜生长的影响",
+    "price": 780,
+    "why": "家庭场地可独立完成，无需实验室或集体出行（I1）；允许阴性结果，不预设准确率（I10）"
+  },
+  "hintLadder": {
+    "levels": [1, 2, 3, 4],
+    "note": "节点处不直接给答案，L1→L4 只逐级收紧「下一步该验证什么」"
+  },
+  "behaviors": [
+    { "kind": "independent", "label": "独立解决", "note": "先自己把两组种子的浇水时间改成同一时刻，重新量了一次" },
+    { "kind": "lookup", "label": "查资料自学", "note": "查了种子萌发对温度的敏感区间，发现阳台昼夜温差过大" },
+    { "kind": "ai_help", "label": "AI 求助", "note": "问了怎么把对照组做得更干净，只采纳了「固定测量时刻」这一条" },
+    { "kind": "human_help", "label": "人工求助", "note": "请家长帮忙确认计时器没有漏记" },
+    { "kind": "abandon", "label": "放弃 / 暂停", "note": "第一次扬声器进水导致数据全废，暂停两天重新做；理由如实进留痕" }
+  ],
+  "logs": [
+    { "step": 0, "note": "开题：写下假设「低频组发芽更早」，列出两组各 20 粒绿豆与固定测量时刻；第一次接线照片" },
+    { "step": 1, "note": "第一次实验：扬声器进水，当天数据作废；如实记录失败，不用别组数据补" },
+    { "step": 2, "note": "只改一个变量重测：固定浇水时刻后，记录 48 小时发芽数与芽长，附测量表" },
+    { "step": 3, "note": "结题：低频组并未稳定领先，写下样本量小、阳台温差未控等局限，阴性结果也算结果" }
+  ],
+  "signature": {
+    "note": "已核对本人过程影像、原始记录与提交时间，确认该记录由本人完成，陈述与材料一致。未对结果作价值判断。",
+    "forbiddenExample": "这是一份优秀成果，推荐用于升学加分",
+    "whyForbidden": "只验真假，不评价值（U2）；服务端对该措辞返回 422 ENDORSE_VALUE_JUDGEMENT"
+  },
+  "exports": ["comprehensive_eval", "software_copyright", "open_source", "competition"],
+  "order": {
+    "sku": "造物盒（演示）",
+    "amount": 780,
+    "channel": "mock",
+    "note": "付费状态由服务端 markOrderPaid 落库后回读；前端不得自判「已支付」（R2）"
+  },
+  "media": {
+    "photo": "最小合法 JPEG（魔数校验通过）",
+    "video": "最小合法 MP4 容器，mvhd 时长 45 秒（服务端真实探测，不信任客户端上报）"
+  },
+  "expectedResult": {
+    "finalStatus": "VERIFIED",
+    "closures": "5/5",
+    "stages": ["CLAIMED", "BUILDING", "SUBMITTED", "AI_PASSED", "ENDORSED", "EXPORTED", "VERIFIED"],
+    "nodes": 4,
+    "hints": 16,
+    "behaviorKinds": 5,
+    "logs": 4,
+    "receipts": 2,
+    "chainFrozen": true,
+    "jumpRejected": true
+  },
+  "pendingReplacement": [
+    { "id": 1, "item": "公司全称 / 联系邮箱 / 注册地址 / 未成年人信息保护负责人联系方式", "demoValue": "研迹（链路验证演示主体）", "why": "隐私政策运营主体，审核必查；填假公司名比留空更危险" },
+    { "id": 2, "item": "WX_APPID + WX_SECRET（且必须与 project.config.json 的上传 appid 配套）", "demoValue": "演示用占位串（格式合法、不可用于真实登录）；上传包 appid 需填你自己的小程序 appid", "why": "小程序真实登录凭证；appid 不一致时微信登录换 openid 只在真机上失败，严格档预检会硬拦" },
+    { "id": 3, "item": "已备案的 https API 域名", "demoValue": "https://api.yanji-closure.cn", "why": "真机请求与验真二维码指向的公网地址" },
+    { "id": 4, "item": "微信支付商户参数", "demoValue": "未配置，演示走服务端 mock 通道并明确标注", "why": "收真钱前必须补齐；未补齐时下单接口返回 501，不假装支付成功" },
+    { "id": 5, "item": "服务器上的 Noto Sans CJK 字体文件", "demoValue": "未配置，PDF 回退英文版式", "why": "中文 PDF 需嵌入 OFL 自由许可字体，系统字体被代码硬拒" },
+    { "id": 6, "item": "至少一位愿意真实署名的退休科学家 / 海归博士", "demoValue": "闭环演示签字人（虚拟）", "why": "没有真实签字人，壁垒乘数恒为 0；这是产品而非代码能解决的硬阻塞" },
+    { "id": 7, "item": "第一个真实学生成果案例", "demoValue": "演示 Work（虚拟）", "why": "0→1 之前对外只能讲「第一个能被查证的记录」，不能讲网络效应" },
+    { "id": 8, "item": "U4 合规裁决：专家分佣 / ¥2,000 专家预约 / 按人查看档案收费", "demoValue": "本链路未从被验收方取酬、未向被记录方收费", "why": "「验收人不得从被验收方取酬」是硬红线，需运营方与法务定性后决定保留或下线" }
+  ]
+}

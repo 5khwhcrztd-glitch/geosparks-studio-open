@@ -1,0 +1,30 @@
+/* ---------- 语言切换（中/EN）共享样式：分段滑块胶囊 ---------- */
+.lang-toggle {
+  display: flex;
+  align-items: center;
+  margin-right: 16rpx;
+  padding: 4rpx;
+  border-radius: 999rpx;
+  background: rgba(10, 16, 30, 0.75);
+  border: 2rpx solid rgba(34, 211, 238, 0.35);
+  box-shadow: 0 0 16rpx rgba(34, 211, 238, 0.18) inset;
+}
+.lang-opt {
+  padding: 6rpx 22rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #7dd3fc;
+  letter-spacing: 0.04em;
+  transition: all 0.2s ease;
+}
+.lang-opt.on {
+  color: #06121f;
+  font-weight: 800;
+  background: linear-gradient(135deg, #22d3ee 0%, #60a5fa 100%);
+  box-shadow: 0 2rpx 12rpx rgba(34, 211, 238, 0.55);
+}
+.lang-opt:not(.on):active {
+  color: #e0f2fe;
+  background: rgba(34, 211, 238, 0.12);
+}

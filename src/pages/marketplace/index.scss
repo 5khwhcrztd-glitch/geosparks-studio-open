@@ -1,0 +1,519 @@
+/* ==========================================================================
+   GeoSparks Studio (研迹) - 极客市集 MART · Mission Control 风格
+   与首页/造物页同一套设计语言：深空底色 + HUD 切角卡片 + 终端元素 + 霓虹发光
+   ====================================================================== */
+
+.marketplace-container {
+  min-height: 100vh;
+  background-color: #04060d;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-sizing: border-box;
+
+  /* 深空网格底纹 + 顶部光晕 */
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      linear-gradient(rgba(34, 211, 238, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34, 211, 238, 0.035) 1px, transparent 1px);
+    background-size: 44rpx 44rpx;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &::after {
+    content: '';
+    position: fixed;
+    top: -140rpx; left: 50%;
+    width: 640rpx; height: 380rpx;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(251, 191, 36, 0.1) 0%, rgba(34, 211, 238, 0.08) 45%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ======================================================================
+     HUD 吸顶栏
+     ====================================================================== */
+  .hud-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: calc(16rpx + env(safe-area-inset-top, 0px)) 24rpx 14rpx 24rpx;
+    background: rgba(4, 6, 13, 0.82);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(34, 211, 238, 0.22);
+    box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.55);
+
+    .hud-left {
+      display: flex;
+      align-items: center;
+      gap: 10rpx;
+
+      .hud-icon { font-size: 28rpx; }
+
+      .hud-mod {
+        font-size: 24rpx;
+        font-weight: 800;
+        color: #f8fafc;
+        font-family: Menlo, Consolas, monospace;
+        letter-spacing: 2rpx;
+      }
+    }
+
+    .demo-chip {
+      font-size: 18rpx;
+      color: #fbbf24;
+      font-family: Menlo, Consolas, monospace;
+      font-weight: 700;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 6rpx 14rpx;
+      border-radius: 8rpx;
+      letter-spacing: 2rpx;
+    }
+  }
+
+  .main-scroll {
+    flex: 1;
+    height: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .content-wrapper {
+    padding: 24rpx;
+    display: flex;
+    flex-direction: column;
+    gap: 26rpx;
+  }
+
+  /* ----------------------------------------------------------------------
+     Hero：终端会话行
+     ---------------------------------------------------------------------- */
+  .mart-hero {
+    padding: 20rpx 8rpx 0 8rpx;
+    display: flex;
+    flex-direction: column;
+    gap: 10rpx;
+
+    .sys-line {
+      font-size: 20rpx;
+      color: #22d3ee;
+      font-family: Menlo, Consolas, monospace;
+      font-weight: 800;
+      letter-spacing: 2rpx;
+    }
+
+    .mart-title {
+      font-size: 42rpx;
+      font-weight: 900;
+      color: #f8fafc;
+      letter-spacing: 2rpx;
+    }
+
+    .mart-slogan {
+      font-size: 22rpx;
+      color: #94a3b8;
+      line-height: 1.6;
+      border-left: 4rpx solid #fbbf24;
+      padding-left: 14rpx;
+    }
+
+    .mart-compliance {
+      font-size: 18rpx;
+      color: #64748b;
+      line-height: 1.6;
+      font-family: Menlo, Consolas, monospace;
+    }
+  }
+
+  /* ----------------------------------------------------------------------
+     商品 HUD 卡
+     ---------------------------------------------------------------------- */
+  .product-card {
+    position: relative;
+    background: #0a0f1c;
+    border: 1px solid #1e293b;
+    clip-path: polygon(0 0, calc(100% - 22rpx) 0, 100% 22rpx, 100% 100%, 22rpx 100%, 0 calc(100% - 22rpx));
+    padding: 24rpx;
+    display: flex;
+    flex-direction: column;
+    gap: 10rpx;
+
+    &.accent-cyan {
+      border-color: rgba(34, 211, 238, 0.35);
+      color: #22d3ee;
+    }
+
+    &.accent-purple {
+      border-color: rgba(168, 85, 247, 0.4);
+      color: #a855f7;
+    }
+
+    &.accent-amber {
+      border-color: rgba(251, 191, 36, 0.4);
+      color: #fbbf24;
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 26rpx; height: 26rpx;
+      border-top: 2px solid currentColor;
+      border-left: 2px solid currentColor;
+      opacity: 0.55;
+    }
+
+    &:active { background: #0d1424; }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .listing-no {
+        font-size: 18rpx;
+        font-family: Menlo, Consolas, monospace;
+        font-weight: 800;
+        letter-spacing: 2rpx;
+        opacity: 0.85;
+      }
+
+      .badge {
+        font-size: 18rpx;
+        color: #94a3b8;
+        background: rgba(148, 163, 184, 0.08);
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        padding: 4rpx 12rpx;
+        border-radius: 6rpx;
+        font-family: Menlo, Consolas, monospace;
+      }
+    }
+
+    .product-title {
+      font-size: 27rpx;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.5;
+    }
+
+    /* 存证追踪块：终端式数据面板 */
+    .trace-box {
+      background: #020409;
+      border: 1px solid rgba(52, 211, 153, 0.2);
+      border-radius: 8rpx;
+      padding: 14rpx 16rpx;
+      margin-top: 4rpx;
+      position: relative;
+      overflow: hidden;
+
+      .trace-title {
+        font-size: 19rpx;
+        color: #34d399;
+        font-weight: 700;
+        display: block;
+        margin-bottom: 10rpx;
+      }
+
+      .trace-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 6rpx;
+
+        .trace-row {
+          display: flex;
+          font-size: 18rpx;
+          font-family: Menlo, Consolas, monospace;
+
+          .t-label {
+            color: #64748b;
+            width: 140rpx;
+            flex-shrink: 0;
+          }
+
+          .t-val {
+            color: #cbd5e1;
+
+            &.hash { color: #fbbf24; }
+          }
+        }
+      }
+
+      .trace-tag {
+        position: absolute;
+        top: 12rpx;
+        right: 12rpx;
+        font-size: 16rpx;
+        color: #6ee7b7;
+        background: rgba(16, 185, 129, 0.12);
+        border: 1px solid rgba(16, 185, 129, 0.35);
+        padding: 2rpx 10rpx;
+        border-radius: 6rpx;
+        font-family: Menlo, Consolas, monospace;
+      }
+    }
+
+    .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rpx;
+
+      .author {
+        font-size: 20rpx;
+        color: #94a3b8;
+      }
+
+      .btn-chat {
+        font-size: 20rpx;
+        color: #04060d;
+        background: linear-gradient(135deg, #22d3ee, #0ea5e9);
+        padding: 10rpx 20rpx;
+        border-radius: 6rpx;
+        font-weight: 800;
+        font-family: Menlo, Consolas, monospace;
+        box-shadow: 0 0 16rpx rgba(34, 211, 238, 0.4);
+      }
+    }
+
+    .price-line {
+      font-size: 19rpx;
+      color: #34d399;
+      font-family: Menlo, Consolas, monospace;
+      border-top: 1px solid #1e293b;
+      padding-top: 12rpx;
+    }
+  }
+
+  /* ----------------------------------------------------------------------
+     弹窗（HUD 风格）
+     ---------------------------------------------------------------------- */
+  .modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(2, 4, 9, 0.88);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    padding: 20rpx;
+    box-sizing: border-box;
+  }
+
+  .hud-modal-box {
+    background: #0a0f1c;
+    border: 1px solid rgba(34, 211, 238, 0.35);
+    clip-path: polygon(0 0, calc(100% - 24rpx) 0, 100% 24rpx, 100% 100%, 24rpx 100%, 0 calc(100% - 24rpx));
+    width: 100%;
+    max-width: 660rpx;
+    max-height: 82vh;
+    display: flex;
+    flex-direction: column;
+    padding: 28rpx;
+    box-sizing: border-box;
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(34, 211, 238, 0.2);
+      padding-bottom: 16rpx;
+      margin-bottom: 18rpx;
+
+      .m-title {
+        font-size: 25rpx;
+        font-weight: 800;
+        color: #22d3ee;
+        font-family: Menlo, Consolas, monospace;
+      }
+
+      .close-btn { font-size: 32rpx; color: #94a3b8; padding: 0 8rpx; }
+    }
+
+    .d-title {
+      font-size: 27rpx;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.5;
+      display: block;
+      margin-bottom: 18rpx;
+    }
+
+    .d-section {
+      margin-bottom: 16rpx;
+
+      .d-label {
+        font-size: 18rpx;
+        color: #22d3ee;
+        font-family: Menlo, Consolas, monospace;
+        font-weight: 700;
+        letter-spacing: 2rpx;
+        display: block;
+        margin-bottom: 6rpx;
+      }
+
+      .d-val {
+        font-size: 21rpx;
+        color: #cbd5e1;
+        line-height: 1.6;
+        display: block;
+      }
+    }
+
+    .modal-actions {
+      margin-top: 20rpx;
+      display: flex;
+      flex-direction: column;
+      gap: 12rpx;
+
+      .btn-primary {
+        background: linear-gradient(135deg, #059669, #047857);
+        color: #ecfdf5;
+        font-size: 24rpx;
+        font-weight: 800;
+        text-align: center;
+        padding: 16rpx;
+        border-radius: 8rpx;
+        border: none;
+        line-height: 1.5;
+        box-shadow: 0 0 24rpx rgba(16, 185, 129, 0.3);
+      }
+
+      .btn-close {
+        background: #1e293b;
+        color: #cbd5e1;
+        font-size: 22rpx;
+        text-align: center;
+        padding: 12rpx;
+        border-radius: 8rpx;
+        border: none;
+        line-height: 1.5;
+      }
+    }
+
+    /* 聊天舱 */
+    &.chat-box {
+      .chat-target {
+        font-size: 20rpx;
+        color: #67e8f9;
+        margin-bottom: 14rpx;
+        display: block;
+        line-height: 1.5;
+      }
+
+      .chat-scroll {
+        flex: 1;
+        height: 0;
+        min-height: 240rpx;
+        background: #020409;
+        border: 1px solid rgba(34, 211, 238, 0.15);
+        border-radius: 8rpx;
+        padding: 14rpx;
+        box-sizing: border-box;
+        margin-bottom: 12rpx;
+        display: flex;
+        flex-direction: column;
+
+        .chat-bubble {
+          margin-bottom: 10rpx;
+          padding: 10rpx 14rpx;
+          border-radius: 8rpx;
+          font-size: 21rpx;
+          max-width: 80%;
+          line-height: 1.5;
+
+          .msg-text { line-height: 1.5; }
+
+          &.system {
+            background: rgba(251, 191, 36, 0.08);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            color: #fcd34d;
+            align-self: center;
+            max-width: 100%;
+            font-size: 19rpx;
+          }
+
+          &.user {
+            background: rgba(34, 211, 238, 0.15);
+            border: 1px solid rgba(34, 211, 238, 0.45);
+            color: #a5f3fc;
+            margin-left: auto;
+          }
+
+          &.student {
+            background: #0d1424;
+            border: 1px solid #1e293b;
+            color: #e2e8f0;
+          }
+        }
+      }
+
+      .chat-input-bar {
+        display: flex;
+        gap: 10rpx;
+        margin-bottom: 12rpx;
+
+        .chat-input {
+          flex: 1;
+          background: #020409;
+          border: 1px solid #1e293b;
+          border-radius: 8rpx;
+          padding: 10rpx 14rpx;
+          color: #f8fafc;
+          font-size: 21rpx;
+        }
+
+        .btn-send {
+          background: linear-gradient(135deg, #22d3ee, #0ea5e9);
+          color: #04060d;
+          font-size: 21rpx;
+          font-weight: 800;
+          padding: 0 22rpx;
+          border-radius: 8rpx;
+          border: none;
+          line-height: 2.2;
+        }
+      }
+
+      .btn-close {
+        background: #1e293b;
+        color: #cbd5e1;
+        font-size: 22rpx;
+        text-align: center;
+        padding: 12rpx;
+        border-radius: 8rpx;
+        border: none;
+        line-height: 1.5;
+      }
+    }
+  }
+}
+
+.chat-placeholder { color: #475569; }
+
+/* 已认证成果橱窗（真实数据区） */
+.verified-zone {
+  margin-bottom: 28rpx;
+  .zone-title { display: block; font-size: 24rpx; font-weight: 800; color: #34d399; margin-bottom: 14rpx; }
+  .work-card {
+    background: #0f172a;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    border-left: 3px solid #34d399;
+    border-radius: 14rpx;
+    padding: 20rpx;
+    margin-bottom: 14rpx;
+    .work-title { display: block; font-size: 25rpx; font-weight: 800; color: #ffffff; line-height: 1.45; }
+    .work-meta { display: block; font-size: 20rpx; color: #94a3b8; margin-top: 8rpx; }
+  }
+}
+.zone-title.demo { display: block; font-size: 22rpx; color: #64748b; margin-bottom: 14rpx; }

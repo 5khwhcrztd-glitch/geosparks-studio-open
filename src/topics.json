@@ -1,0 +1,75 @@
+{
+  "carouselTopics": [
+    {
+      "id": "1",
+      "title": "掌天柱双足机器人关节驱动与动态姿态自平衡",
+      "summary": "依托高精度伺服驱动，边缘神经网络姿态姿态控制算法",
+      "image": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e",
+      "tag": "FEATURED RESEARCH"
+    },
+    {
+      "id": "2",
+      "title": "具身智能巡检机器人底盘设计与边缘神经网络仿真",
+      "summary": "中科院自动所专家领衔，0.5s 级响应，全自主SLAM导航",
+      "image": "https://images.unsplash.com/photo-1507679799987-c73779587ccf",
+      "tag": "GEEK SCIENCE TV"
+    },
+    {
+      "id": "3",
+      "title": "微型边缘计算水质多参数巡检仪实验组装与实测",
+      "summary": "搭载双从机-单主控架构，AI 赋能生态环境监测",
+      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475",
+      "tag": "GEEK SCIENCE TV"
+    }
+  ],
+  "categories": [
+    {
+      "id": "pdl",
+      "name": "PDL 课题库",
+      "description": "全系列科研大厅分类，涵盖智能机器人、生命与自然科学、代码自然语言系统建筑关联。",
+      "children": [
+        {
+          "id": "pdl-1",
+          "title": "智能机器人与控制工程",
+          "description": "双足机器人、轮式巡检、机械臂动力学与轨迹规划",
+          "children": [
+            {
+              "id": "pdl-1-1",
+              "title": "关节驱动电机选型与减速比计算",
+              "detail": "包含谐波减速器、无刷电机参数匹配与仿真，支持 PID 闭环调优。"
+            },
+            {
+              "id": "pdl-1-2",
+              "title": "IMU惯导模块与姿态卡尔曼滤波",
+              "detail": "实现零偏校正与实时平衡控制算法，支持多传感器数据融合。"
+            }
+          ]
+        },
+        {
+          "id": "pdl-2",
+          "title": "生命与自然科学计算",
+          "description": "微型生态监测、生物传感器数据采集与分析",
+          "children": [
+            {
+              "id": "pdl-2-1",
+              "title": "水质多参数传感器信号调理电路",
+              "detail": "pH、电导率、溶解氧采集与温度补偿算法实测。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expert",
+      "name": "科学家频道",
+      "description": "中科院资深导师与海归博士科研审核节点",
+      "children": [
+        {
+          "id": "expert-1",
+          "title": "中科院退休科学家联合评议组",
+          "description": "为学生研究课题提供全流程学术评审与方向指导。"
+        }
+      ]
+    }
+  ]
+}

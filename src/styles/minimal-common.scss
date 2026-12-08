@@ -1,0 +1,409 @@
+// ============================================================================
+// 研迹 · 全局设计令牌（Design Tokens）
+//
+// 设计原则（对齐产品理念，不是对齐"科技感"）：
+//   1. 深空蓝打底，但顶部留一片天蓝微光 —— 深是背景，亮是希望；
+//   2. 只用两种色相：天蓝（唯一强调色）+ 中性白。不堆霓虹、不用渐变文字；
+//   3. 层级靠字号、字重、留白和 1rpx 发丝线，不靠发光和描边；
+//   4. 圆角 40/24/16rpx 三档，对应 iOS 的 20/12/8pt；
+//   5. 正文行高 1.7，中文可读优先。
+//
+// 所有页面只允许引用这里的变量，禁止再写死颜色 —— 换肤只改本文件。
+// 字体：全部使用系统字体栈（iOS/Android 自带），不打包任何字体文件，
+//       因此不存在字体商用授权问题（详见 docs/上架前_清理与合规记录.md）。
+// ============================================================================
+
+page {
+  // --- 底色：深空蓝（比原来浅一档，避免"黑压压"） ---
+  --space-900: #071829;
+  --space-800: #0a1e33;
+  --space-700: #0d2942;
+  --space-600: #10395a;
+  --space-500: #12466b;
+
+  // --- 希望天蓝（唯一强调色） ---
+  --sky-300: #a9e2ff;
+  --sky-400: #8ed8ff;
+  --sky-500: #5fbde8;
+  --sky-600: #3e9bd6;
+
+  // --- 中性文字（白度分层） ---
+  --ink-0: #ffffff;
+  --ink-1: rgba(247, 252, 255, 0.92);
+  --ink-2: rgba(226, 241, 255, 0.64);
+  --ink-3: rgba(206, 228, 248, 0.42);
+
+  // --- 线与玻璃 ---
+  --line: rgba(178, 219, 250, 0.14);
+  --line-strong: rgba(178, 219, 250, 0.22);
+  --glass: rgba(255, 255, 255, 0.055);
+  --glass-2: rgba(255, 255, 255, 0.085);
+
+  // --- 语义色（只用于状态，不做装饰） ---
+  --ok: #7ee0b0;
+  --warn: #f3cd8a;
+  --err: #f39b9b;
+
+  // --- 圆角 / 间距（4pt 网格，1pt = 2rpx） ---
+  --r-lg: 40rpx;
+  --r-md: 24rpx;
+  --r-sm: 16rpx;
+  --sp-1: 8rpx;
+  --sp-2: 16rpx;
+  --sp-3: 24rpx;
+  --sp-4: 32rpx;
+  --sp-5: 48rpx;
+  --sp-6: 64rpx;
+
+  // --- 字体：系统栈，零字体文件 ---
+  --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+
+  background-color: var(--space-800);
+  color: var(--ink-1);
+  font-family: var(--font-sans);
+  font-size: 30rpx;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+// ---------------------------------------------------------------------------
+// 页面底图：顶部天蓝微光 + 向下渐深的深空蓝。所有页面共用，保证换页不跳色。
+// ---------------------------------------------------------------------------
+.yj-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  background-color: var(--space-800);
+  background-image:
+    radial-gradient(120% 52% at 50% -12%, rgba(142, 216, 255, 0.26), rgba(142, 216, 255, 0) 62%),
+    radial-gradient(80% 40% at 96% 4%, rgba(95, 189, 232, 0.16), rgba(95, 189, 232, 0) 60%),
+    linear-gradient(180deg, #0a1e33 0%, #0d2942 42%, #10395a 78%, #12466b 100%);
+  color: var(--ink-1);
+}
+
+// ---------------------------------------------------------------------------
+// 排版原子类
+// ---------------------------------------------------------------------------
+.yj-eyebrow {
+  display: block;
+  font-size: 22rpx;
+  letter-spacing: 3rpx;
+  color: var(--sky-400);
+  font-weight: 600;
+}
+
+.yj-h1 {
+  display: block;
+  font-size: 64rpx;
+  line-height: 1.24;
+  font-weight: 600;
+  letter-spacing: -1rpx;
+  color: var(--ink-0);
+}
+
+.yj-h2 {
+  display: block;
+  font-size: 40rpx;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.4rpx;
+  color: var(--ink-0);
+}
+
+.yj-h3 {
+  display: block;
+  font-size: 32rpx;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--ink-1);
+}
+
+.yj-body {
+  display: block;
+  font-size: 28rpx;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+.yj-cap {
+  display: block;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+
+// ---------------------------------------------------------------------------
+// 玻璃卡片 / 发丝分隔线
+// ---------------------------------------------------------------------------
+.yj-card {
+  box-sizing: border-box;
+  border-radius: var(--r-lg);
+  border: 1rpx solid var(--line);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.028));
+  box-shadow: 0 24rpx 60rpx rgba(3, 16, 30, 0.34);
+}
+
+.yj-hairline {
+  height: 1rpx;
+  background-color: var(--line);
+}
+
+// 主按钮：天蓝实心 + 深空蓝反白（比纯白字更有质感，接近 iOS tint 按钮）
+.yj-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96rpx;
+  border-radius: 28rpx;
+  background-color: var(--sky-400);
+  color: #06253c;
+  font-size: 32rpx;
+  font-weight: 600;
+  letter-spacing: 0.5rpx;
+}
+
+.yj-btn--ghost {
+  background-color: transparent;
+  border: 1rpx solid var(--line-strong);
+  color: var(--ink-1);
+}
+
+.yj-btn--quiet {
+  background-color: var(--glass-2);
+  color: var(--ink-1);
+}
+
+.yj-btn.is-disabled {
+  opacity: 0.4;
+}
+
+// ---------------------------------------------------------------------------
+// 通用页面骨架（四个 tab 页 + 二级页共用，避免每页重写一遍）
+// ---------------------------------------------------------------------------
+.p-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding-bottom: calc(48rpx + env(safe-area-inset-bottom));
+}
+
+.p-head {
+  padding: 40rpx 40rpx 8rpx;
+}
+
+.p-title {
+  display: block;
+  font-size: 52rpx;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.8rpx;
+  color: var(--ink-0);
+  margin-top: 14rpx;
+}
+
+.p-sub {
+  display: block;
+  font-size: 25rpx;
+  line-height: 1.7;
+  color: var(--ink-2);
+  margin-top: 14rpx;
+}
+
+.p-section {
+  padding: 40rpx 40rpx 0;
+}
+
+.p-label {
+  display: block;
+  font-size: 22rpx;
+  letter-spacing: 2rpx;
+  color: var(--ink-3);
+  margin-bottom: 16rpx;
+}
+
+// 分组列表（iOS inset grouped 风格）
+.list {
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  border: 1rpx solid var(--line);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.026));
+}
+
+.list-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx 34rpx;
+}
+
+.list-main {
+  flex: 1;
+  min-width: 0;
+  padding-right: 18rpx;
+}
+
+.list-t {
+  display: block;
+  font-size: 31rpx;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink-0);
+}
+
+.list-d {
+  display: block;
+  font-size: 23rpx;
+  line-height: 1.6;
+  color: var(--ink-3);
+  margin-top: 6rpx;
+}
+
+.list-r {
+  font-size: 24rpx;
+  color: var(--ink-3);
+  flex-shrink: 0;
+}
+
+.list-line {
+  position: absolute;
+  left: 34rpx;
+  right: 0;
+  bottom: 0;
+  height: 1rpx;
+  background-color: var(--line);
+}
+
+// 状态胶囊：只表达状态，不做装饰
+.pill {
+  display: inline-block;
+  font-size: 21rpx;
+  line-height: 1;
+  padding: 10rpx 16rpx;
+  border-radius: 10rpx;
+  border: 1rpx solid var(--line-strong);
+  color: var(--ink-2);
+}
+
+.pill--ok {
+  color: var(--ok);
+  border-color: rgba(126, 224, 176, 0.4);
+  background-color: rgba(126, 224, 176, 0.1);
+}
+
+.pill--wait {
+  color: var(--warn);
+  border-color: rgba(243, 205, 138, 0.4);
+  background-color: rgba(243, 205, 138, 0.1);
+}
+
+// 空状态：一句话 + 一个动作，不放插画
+.empty {
+  padding: 96rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.empty-t {
+  font-size: 30rpx;
+  color: var(--ink-1);
+  text-align: center;
+}
+
+.empty-d {
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: var(--ink-3);
+  text-align: center;
+  margin-top: 12rpx;
+}
+
+.empty-btn {
+  margin-top: 36rpx;
+  padding: 20rpx 44rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid var(--line-strong);
+  font-size: 26rpx;
+  color: var(--ink-1);
+}
+
+// 键值行
+.kv {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 18rpx 0;
+}
+
+.kv-k {
+  font-size: 24rpx;
+  color: var(--ink-3);
+  flex-shrink: 0;
+  margin-right: 24rpx;
+}
+
+.kv-v {
+  font-size: 24rpx;
+  color: var(--ink-1);
+  text-align: right;
+  word-break: break-all;
+}
+
+// 说明块
+.notice {
+  font-size: 22rpx;
+  line-height: 1.75;
+  color: var(--ink-3);
+  padding: 0 40rpx;
+}
+
+// ---------------------------------------------------------------------------
+// 底部面板（详情 / 表单 / 说明），四个页面共用
+// ---------------------------------------------------------------------------
+.sheet-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background-color: rgba(4, 14, 26, 0.62);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+}
+
+.sheet {
+  width: 100%;
+  max-height: 86vh;
+  box-sizing: border-box;
+  padding: 36rpx 40rpx calc(32rpx + env(safe-area-inset-bottom));
+  background-color: #0b2237;
+  border-top-left-radius: 44rpx;
+  border-top-right-radius: 44rpx;
+  border-top: 1rpx solid var(--line-strong);
+  display: flex;
+  flex-direction: column;
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 22rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.sheet-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: var(--ink-0);
+}
+
+.sheet-close {
+  font-size: 32rpx;
+  color: var(--ink-3);
+  padding: 0 8rpx;
+}
+
+.sheet-body {
+  padding: 8rpx 0 12rpx;
+}

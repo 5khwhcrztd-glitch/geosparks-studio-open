@@ -1,0 +1,77 @@
+/* 全流程演示舱 · HUD 设计语言 */
+.flow-container {
+  min-height: 100vh;
+  background: #04060d;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+}
+
+.hud-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20rpx 28rpx;
+  background: rgba(11, 15, 25, 0.9);
+  border-bottom: 1px solid #1e293b;
+  .hud-left { display: flex; align-items: center; gap: 12rpx; }
+  .hud-icon { font-size: 30rpx; }
+  .hud-mod { font-size: 24rpx; font-weight: 800; color: #67e8f9; letter-spacing: 0.08em; }
+  .flow-note { font-size: 20rpx; color: #fbbf24; }
+}
+
+.flow-scroll { flex: 1; height: 0; }
+.content-wrapper { padding: 24rpx; }
+
+.flow-hero {
+  padding-bottom: 24rpx;
+  .flow-title { display: block; font-size: 40rpx; font-weight: 900; color: #ffffff; }
+  .flow-sub { display: block; font-size: 22rpx; color: #94a3b8; margin-top: 10rpx; line-height: 1.6; }
+  .flow-actions { display: flex; gap: 16rpx; margin-top: 20rpx; align-items: center; }
+}
+
+.flow-btn {
+  font-size: 24rpx; font-weight: 800;
+  padding: 14rpx 30rpx; border-radius: 28rpx;
+  color: #67e8f9; border: 1px solid rgba(103, 232, 249, 0.5); background: rgba(103, 232, 249, 0.08);
+  &.primary { color: #05202a; background: #22d3ee; border-color: #22d3ee; }
+  &.busy { opacity: 0.55; }
+  &:active { opacity: 0.8; }
+}
+
+.flow-step {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-left: 3px solid #334155;
+  border-radius: 14rpx;
+  padding: 20rpx;
+  margin-bottom: 16rpx;
+
+  &.done { border-left-color: #34d399; }
+  &.running { border-left-color: #fbbf24; }
+  &.fail { border-left-color: #f87171; }
+}
+
+.step-head {
+  display: flex; align-items: center; gap: 14rpx;
+  .step-no { font-size: 20rpx; color: #475569; font-weight: 800; }
+  .step-icon { font-size: 28rpx; }
+  .step-tt { flex: 1;
+    .step-title { display: block; font-size: 26rpx; font-weight: 800; color: #ffffff; }
+    .step-actor { display: block; font-size: 19rpx; color: #67e8f9; margin-top: 2rpx; }
+  }
+  .step-run {
+    font-size: 20rpx; font-weight: 800; color: #22d3ee;
+    border: 1px solid rgba(34, 211, 238, 0.45); border-radius: 20rpx; padding: 6rpx 18rpx;
+    &.busy { opacity: 0.5; }
+  }
+}
+
+.step-desc { display: block; font-size: 21rpx; color: #94a3b8; line-height: 1.55; margin-top: 12rpx; }
+
+.step-result {
+  display: block; font-size: 21rpx; color: #34d399; line-height: 1.55; margin-top: 10rpx;
+  &.err { color: #f87171; }
+}
+
+.flow-footnote { padding: 24rpx 0 60rpx;
+  .footnote-txt { font-size: 20rpx; color: #475569; line-height: 1.6; }
+}

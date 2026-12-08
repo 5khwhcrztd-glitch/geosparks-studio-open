@@ -1,0 +1,187 @@
+// 通用样式片段：从浅空版全局样式抽出（2026-11-07 恢复两页时引入）
+// 页面级引入，只在引入它的页面生效，不影响旧版深空设计的全局样式。
+@import '../../styles/minimal-common.scss';
+
+// 科普影像页：头部 + 频道条 + 竖滑视频区 + 上传入口
+// 高度用 calc 明确给出（小程序里 Swiper 没有显式高度不会渲染）
+
+.film {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.film-head {
+  padding: 32rpx 40rpx 20rpx;
+}
+
+.film-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 600;
+  color: var(--ink-0);
+  letter-spacing: -0.4rpx;
+  margin-top: 12rpx;
+}
+
+.film-tabs {
+  white-space: nowrap;
+  padding: 8rpx 0 20rpx;
+}
+
+.film-tabs-row {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 40rpx;
+}
+
+.film-tab {
+  display: inline-block;
+  font-size: 25rpx;
+  color: var(--ink-3);
+  padding: 12rpx 24rpx;
+  margin-right: 12rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid transparent;
+}
+
+.film-tab.on {
+  color: var(--ink-0);
+  border-color: var(--line-strong);
+  background-color: var(--glass);
+}
+
+.film-swiper {
+  height: calc(100vh - 300rpx);
+  width: 100%;
+}
+
+.film-item {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: var(--space-900);
+  overflow: hidden;
+}
+
+.film-video {
+  width: 100%;
+  height: 100%;
+}
+
+.film-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: linear-gradient(160deg, #0e2b45, #071829);
+}
+
+.film-cover-txt {
+  font-size: 24rpx;
+  color: var(--ink-3);
+}
+
+.film-shade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46%;
+  background-image: linear-gradient(180deg, rgba(4, 14, 26, 0), rgba(4, 14, 26, 0.86));
+  pointer-events: none;
+}
+
+.film-meta {
+  position: absolute;
+  left: 40rpx;
+  right: 40rpx;
+  bottom: 48rpx;
+}
+
+.film-tag {
+  display: inline-block;
+  font-size: 20rpx;
+  color: var(--sky-300);
+  border: 1rpx solid rgba(142, 216, 255, 0.34);
+  border-radius: 8rpx;
+  padding: 4rpx 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.film-item-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--ink-0);
+  line-height: 1.5;
+}
+
+.film-author {
+  display: block;
+  font-size: 23rpx;
+  color: var(--ink-2);
+  margin-top: 8rpx;
+}
+
+.film-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 60rpx;
+}
+
+.film-empty-t {
+  font-size: 30rpx;
+  color: var(--ink-1);
+  text-align: center;
+}
+
+.film-empty-d {
+  font-size: 24rpx;
+  color: var(--ink-3);
+  margin-top: 12rpx;
+  text-align: center;
+}
+
+/* 空态不能再是一整块黑屏：给可点的去向 */
+.film-empty-actions {
+  display: flex;
+  flex-direction: row;
+  gap: 20rpx;
+  margin-top: 28rpx;
+}
+.film-empty-btn {
+  font-size: 22rpx;
+  color: #7dd3fc;
+  border: 1px solid rgba(125, 211, 252, .42);
+  border-radius: 999rpx;
+  padding: 10rpx 26rpx;
+}
+
+// 上传入口：天蓝实心胶囊，避开底部安全区
+.film-publish {
+  position: fixed;
+  right: 40rpx;
+  bottom: calc(48rpx + env(safe-area-inset-bottom));
+  height: 88rpx;
+  padding: 0 40rpx;
+  border-radius: 999rpx;
+  background-color: var(--sky-400);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 16rpx 40rpx rgba(62, 155, 214, 0.35);
+}
+
+.film-publish.busy {
+  opacity: 0.6;
+}
+
+.film-publish-txt {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #06253c;
+}

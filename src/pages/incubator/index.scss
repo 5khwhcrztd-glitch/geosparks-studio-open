@@ -1,0 +1,181 @@
+.inc-wrap {
+  min-height: 100vh;
+  background: #0b0f19;
+  padding: 32rpx 28rpx;
+  box-sizing: border-box;
+  color: #e2e8f0;
+}
+
+.inc-hero {
+  background: linear-gradient(180deg, #10203a, #0d1730);
+  border: 1rpx solid #1e3a5f;
+  border-radius: 24rpx;
+  padding: 40rpx 32rpx;
+  margin-bottom: 24rpx;
+}
+
+.inc-name {
+  font-size: 40rpx;
+  font-weight: 500;
+  color: #f8fafc;
+}
+
+.inc-slogan {
+  font-size: 26rpx;
+  color: #38bdf8;
+  margin-top: 10rpx;
+}
+
+.inc-intro {
+  font-size: 26rpx;
+  line-height: 1.7;
+  color: #94a3b8;
+  margin-top: 20rpx;
+}
+
+.inc-card {
+  background: #111827;
+  border: 1rpx solid #1f2937;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 24rpx;
+}
+
+.inc-card-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #f1f5f9;
+  margin-bottom: 20rpx;
+}
+
+.inc-status-ok {
+  color: #4ade80;
+  font-size: 32rpx;
+  font-weight: 500;
+}
+
+.inc-status-no {
+  color: #94a3b8;
+  font-size: 26rpx;
+  line-height: 1.6;
+}
+
+.inc-benefit {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 18rpx;
+}
+
+.inc-benefit-icon {
+  color: #fbbf24;
+  font-size: 26rpx;
+  margin-right: 12rpx;
+}
+
+.inc-benefit-text {
+  flex: 1;
+  font-size: 26rpx;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+.inc-chain {
+  margin-top: 16rpx;
+  font-size: 22rpx;
+  color: #22d3ee;
+}
+
+/* ============================================================================
+   2026-11-09 新增：孵化说明 / 规则编号 / 申请孵化闭环
+   ============================================================================ */
+
+.inc-what-text {
+  display: block;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #94a3b8;
+  margin-top: 8rpx;
+}
+
+/* 规则编号样式（复用 inc-benefit 布局，编号替换 ◆ 图标） */
+.inc-benefit .inc-benefit-icon {
+  font-size: 20rpx;
+  color: #f59e0b;
+  letter-spacing: 1rpx;
+  font-weight: 600;
+}
+
+/* 申请孵化 */
+.inc-apply-btn {
+  margin-top: 20rpx;
+  background: rgba(245, 158, 11, 0.15);
+  border: 1rpx solid rgba(245, 158, 11, 0.5);
+  color: #f59e0b;
+  font-size: 26rpx;
+  border-radius: 12rpx;
+
+  &.busy { opacity: 0.6; }
+}
+
+.inc-apply-form {
+  margin-top: 16rpx;
+}
+
+.inc-apply-input,
+.inc-apply-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 14rpx;
+  padding: 16rpx 20rpx;
+  font-size: 24rpx;
+  color: #e2e8f0;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1rpx solid rgba(148, 163, 184, 0.25);
+  border-radius: 10rpx;
+}
+
+.inc-apply-textarea {
+  height: 140rpx;
+}
+
+/* 申请状态：审核中 / 已通过 */
+.inc-apply-status {
+  margin-top: 16rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 12rpx;
+}
+
+.inc-apply-status.st-pending {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1rpx solid rgba(245, 158, 11, 0.4);
+}
+
+.inc-apply-status.st-approved {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1rpx solid rgba(16, 185, 129, 0.4);
+}
+
+.inc-apply-status-t {
+  display: block;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.st-pending .inc-apply-status-t { color: #f59e0b; }
+.st-approved .inc-apply-status-t { color: #10b981; }
+
+.inc-apply-status-d {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #94a3b8;
+  line-height: 1.6;
+}
+
+.inc-apply-again {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 22rpx;
+  color: #38bdf8;
+  text-decoration: underline;
+}

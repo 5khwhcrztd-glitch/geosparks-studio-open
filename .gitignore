@@ -1,0 +1,33 @@
+# 依赖
+node_modules/
+
+# 编译输出
+dist/
+dist-weapp/
+dist-h5/
+dist-weapp-release/
+dist-weapp-preview-*/
+dist-weapp-verify-*/
+dist-weapp-demo/
+dist-h5-demo/
+
+# 演示视频与截图采集产物（单个 mp4 30MB+，可再生，不进仓库）
+output/
+
+# 缓存和临时文件
+.temp/
+.rn_temp/
+.swc/
+.DS_Store
+*.log
+
+# 密钥和私人配置（绝不入库）
+.env
+.env.*
+!.env.example
+!*.env.example
+backend/.env
+project.private.config.json
+
+# 后端数据库与上传文件（可能含真实用户数据）
+backend/data/

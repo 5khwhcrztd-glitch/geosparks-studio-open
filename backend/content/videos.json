@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "category": "ai",
+    "categoryName": "🤖 机器人AI",
+    "title": "具身智能巡检机器人底盘设计与边缘神经网络烧录实操",
+    "author": "@演示作者",
+    "views": "9.5k",
+    "likes": "2.8k",
+    "videoUrl": "https://media.w3.org/2010/05/sintel/trailer.mp4"
+  },
+  {
+    "id": 2,
+    "category": "bio",
+    "categoryName": "🧬 极客生命",
+    "title": "微型边缘计算水质多参数巡检仪实验室组装与实测",
+    "author": "@演示作者",
+    "views": "8.1k",
+    "likes": "1.9k",
+    "videoUrl": "https://vjs.zencdn.net/v/oceans.mp4"
+  },
+  {
+    "id": 3,
+    "category": "geo",
+    "categoryName": "🌍 地球数据",
+    "title": "基于 NASA 30m DEM 的高海拔离线避险终端研发全纪录",
+    "author": "@演示作者",
+    "views": "1.2w",
+    "likes": "3.4k",
+    "videoUrl": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+    "id": 4,
+    "category": "space",
+    "categoryName": "🚀 深空工程",
+    "title": "猛禽发动机全流量液氧甲烷喷管激光焊接测试画面",
+    "author": "@演示作者",
+    "views": "2.5w",
+    "likes": "8.7k",
+    "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+  },
+  {
+    "id": 5,
+    "category": "arts",
+    "categoryName": "🎨 数字文创",
+    "title": "基于可编程电子墨水屏与微控制器的新一代数字文创挂件",
+    "author": "@演示作者",
+    "views": "6.4k",
+    "likes": "1.5k",
+    "videoUrl": "https://media.w3.org/2010/05/sintel/trailer.mp4"
+  }
+]

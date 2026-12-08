@@ -1,0 +1,67 @@
+// ============================================================================
+// 交付版架构 v2 · 五模块共用样式
+// 三个主 tab 原先各有一套「终端 HUD + 假设备」皮肤；改成统一 Work 数据层后，
+// 用这一套中性台账皮肤，避免同名类互相污染（统一 wk- 前缀）。
+// 浅色主题：不出现深色面板，文字对比度足够，审核员/家长都能读。
+// ============================================================================
+.wk-page { min-height: 100vh; background: #f6f7f5; padding: 24px 20px 60px; box-sizing: border-box; }
+// tabBar 页的返回条：负 margin 抵掉页面 padding，与上方原生深色导航栏连成一体
+.wk-backbar { margin: -24px -20px 20px; padding: 18px 20px; box-sizing: border-box; background: #0b0f19; display: flex; flex-direction: row; align-items: center; }
+.wk-backbar-back { display: flex; flex-direction: row; align-items: center; flex: 1; }
+.wk-backbar-arrow { font-size: 38px; line-height: 1; color: #38bdf8; font-weight: 600; margin-right: 14px; }
+.wk-backbar-label { font-size: 25px; color: #f1f5f9; }
+.wk-backbar-pos { font-size: 21px; color: #64748b; margin-right: 20px; }
+.wk-backbar-home { font-size: 22px; color: #94a3b8; }
+.wk-header { margin-bottom: 20px; }
+.wk-eyebrow { font-size: 22px; color: #8a8b85; letter-spacing: 2px; }
+.wk-title { display: block; font-size: 40px; font-weight: 600; color: #1c1c1a; margin: 8px 0 6px; line-height: 1.3; }
+.wk-sub { display: block; font-size: 24px; color: #6c6d67; line-height: 1.6; }
+.wk-card { background: #fff; border: 1px solid #e4e4dd; border-radius: 16px; padding: 24px; margin-bottom: 18px; }
+.wk-card-head { display: flex; flex-direction: row; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.wk-card-title { font-size: 28px; font-weight: 600; color: #1c1c1a; }
+.wk-badge { font-size: 20px; color: #27500a; background: #eaf3de; border: 1px solid #b7d58a; border-radius: 999px; padding: 4px 14px; }
+.wk-badge-muted { color: #6c6d67; background: #f1f2ee; border-color: #e0e1da; }
+.wk-row { display: flex; flex-direction: row; justify-content: space-between; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid #f0f0ea; }
+.wk-row:last-child { border-bottom: none; }
+.wk-label { font-size: 24px; color: #82837c; flex-shrink: 0; margin-right: 16px; }
+.wk-val { font-size: 24px; color: #2b2c28; text-align: right; flex: 1; line-height: 1.5; }
+.wk-meta { font-size: 21px; color: #90918a; line-height: 1.6; margin-top: 8px; }
+.wk-note { font-size: 21px; color: #7d7e77; background: #f4f5f0; border-left: 4px solid #b7c9a0; padding: 14px 16px; border-radius: 8px; line-height: 1.7; margin: 12px 0; }
+.wk-section-title { display: block; font-size: 26px; font-weight: 600; color: #3a3b36; margin: 28px 0 14px; }
+.wk-progress { height: 12px; background: #eceee7; border-radius: 999px; overflow: hidden; margin: 16px 0 8px; }
+.wk-progress-fill { height: 12px; background: #6f8f4e; border-radius: 999px; }
+.wk-stages { display: flex; flex-direction: row; flex-wrap: wrap; }
+.wk-stage { font-size: 19px; color: #9a9b94; margin-right: 12px; }
+.wk-stage-on { color: #3f6420; font-weight: 600; }
+.wk-btn { display: block; width: 100%; box-sizing: border-box; text-align: center; font-size: 25px; padding: 18px 16px; border-radius: 12px; background: #f0f2ea; color: #3a3b36; border: 1px solid #dcdfd3; margin-top: 14px; line-height: 1.4; }
+.wk-btn-primary { background: #3f6420; color: #fff; border-color: #3f6420; }
+.wk-btn-danger { background: #fff; color: #9c3b3b; border-color: #e3c4c4; }
+.wk-btn-sm { display: inline-block; width: auto; font-size: 21px; padding: 10px 18px; margin: 8px 10px 0 0; }
+.wk-btn:disabled, .wk-btn-disabled { opacity: 0.45; }
+.wk-btn-row { display: flex; flex-direction: row; flex-wrap: wrap; }
+.wk-item { background: #fbfbf8; border: 1px solid #eaeae2; border-radius: 12px; padding: 18px; margin-bottom: 12px; }
+.wk-item-title { display: block; font-size: 25px; color: #262722; font-weight: 500; line-height: 1.5; }
+.wk-item-desc { display: block; font-size: 21px; color: #8a8b84; line-height: 1.6; margin-top: 8px; }
+.wk-empty { text-align: center; color: #93948d; font-size: 24px; padding: 60px 20px; line-height: 1.8; }
+.wk-tag { display: inline-block; font-size: 19px; color: #5b6b47; background: #eef2e6; border-radius: 6px; padding: 3px 10px; margin: 6px 8px 0 0; }
+.wk-grid { display: flex; flex-direction: row; flex-wrap: wrap; }
+.wk-stat { width: 33.33%; box-sizing: border-box; padding: 8px 4px; text-align: center; }
+.wk-stat-num { display: block; font-size: 34px; font-weight: 600; color: #3f6420; }
+.wk-stat-label { display: block; font-size: 19px; color: #8a8b84; margin-top: 4px; }
+.wk-input { width: 100%; box-sizing: border-box; background: #fff; border: 1px solid #dcdfd3; border-radius: 10px; padding: 16px; font-size: 24px; color: #2b2c28; margin-top: 12px; }
+.wk-closure { padding: 16px 0; border-bottom: 1px solid #f0f0ea; }
+.wk-closure:last-child { border-bottom: none; }
+.wk-closure-head { display: flex; flex-direction: row; justify-content: space-between; font-size: 25px; color: #262722; }
+.wk-ok { color: #3f6420; }
+.wk-no { color: #a35a3a; }
+.wk-check { display: block; font-size: 20px; color: #7d7e77; padding: 3px 0; }
+.wk-tl { border-left: 3px solid #dfe3d4; padding-left: 20px; margin-left: 8px; }
+.wk-tl-item { position: relative; padding: 10px 0 18px; }
+.wk-tl-dot { position: absolute; left: -27px; top: 16px; width: 13px; height: 13px; border-radius: 50%; background: #6f8f4e; }
+.wk-tl-action { display: block; font-size: 24px; color: #2b2c28; }
+.wk-tl-time { display: block; font-size: 19px; color: #9a9b94; margin-top: 4px; }
+.wk-modal { position: fixed; left: 0; top: 0; right: 0; bottom: 0; background: rgba(20, 22, 18, 0.45); z-index: 99; display: flex; align-items: center; justify-content: center; padding: 30px; box-sizing: border-box; }
+.wk-modal-box { width: 100%; max-height: 78vh; background: #fff; border-radius: 18px; padding: 28px; box-sizing: border-box; overflow-y: auto; }
+.wk-modal-title { display: block; font-size: 30px; font-weight: 600; color: #1c1c1a; margin-bottom: 16px; }
+.wk-link { font-size: 22px; color: #3f6420; text-decoration: underline; }
+.wk-footer { text-align: center; font-size: 20px; color: #a4a59e; margin-top: 36px; line-height: 1.8; }

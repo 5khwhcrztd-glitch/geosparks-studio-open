@@ -1,0 +1,117 @@
+/* 采购清单页 · 与首页 HUD 设计语言一致 */
+.proc-container {
+  min-height: 100vh;
+  background: #04060d;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+}
+
+.hud-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 28rpx;
+  background: rgba(11, 15, 25, 0.9);
+  border-bottom: 1px solid #1e293b;
+
+  .hud-left { display: flex; align-items: center; gap: 12rpx; }
+  .hud-icon { font-size: 30rpx; }
+  .hud-mod { font-size: 24rpx; font-weight: 800; color: #67e8f9; letter-spacing: 0.08em; }
+}
+
+.proc-scroll { flex: 1; height: 0; }
+.content-wrapper { padding: 24rpx; }
+
+.proc-hero {
+  padding-bottom: 20rpx;
+  .proc-title { display: block; font-size: 40rpx; font-weight: 900; color: #ffffff; line-height: 1.35; }
+  .proc-focus-back { display: inline-block; font-size: 22rpx; color: #22d3ee; margin-bottom: 14rpx; }
+  .proc-search {
+    margin-top: 20rpx;
+    background: #101828;
+    border: 1px solid #1e293b;
+    border-radius: 14rpx;
+    padding: 16rpx 20rpx;
+    font-size: 24rpx;
+    color: #e2e8f0;
+  }
+}
+
+.proc-empty { padding: 80rpx 0; text-align: center;
+  .proc-empty-txt { font-size: 24rpx; color: #64748b; }
+}
+
+.kit-card {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-left: 3px solid rgba(34, 211, 238, 0.55);
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+}
+.kit-card-hover {
+  background: #16243d;
+  border-color: rgba(34, 211, 238, 0.55);
+}
+.kit-card-open {
+  border-left-color: #22d3ee;
+  padding-bottom: 8rpx;
+}
+
+.kit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  .kit-head-info { flex: 1; margin-right: 12rpx; }
+  .kit-title { font-size: 26rpx; font-weight: 800; color: #ffffff; line-height: 1.4; }
+  .kit-meta { display: block; font-size: 20rpx; color: #67e8f9; margin-top: 6rpx; }
+  .kit-arrow { font-size: 28rpx; color: #67e8f9; padding-left: 8rpx; }
+}
+
+.mat-item {
+  margin-top: 16rpx;
+  padding: 16rpx;
+  background: #101828;
+  border: 1px solid #1e293b;
+  border-radius: 12rpx;
+
+  .mat-row { display: flex; align-items: center; justify-content: space-between; }
+  .mat-name { font-size: 24rpx; font-weight: 700; color: #e2e8f0; flex: 1; margin-right: 12rpx; }
+  .mat-qty { font-size: 22rpx; color: #fbbf24; font-weight: 800; }
+  .mat-row2 { display: flex; align-items: center; justify-content: space-between; margin-top: 10rpx; }
+  .mat-price { font-size: 22rpx; color: #34d399; font-weight: 700; }
+
+  .mat-buy { display: flex; gap: 12rpx;
+    .buy-btn {
+      font-size: 20rpx; font-weight: 800;
+      padding: 6rpx 20rpx; border-radius: 20rpx;
+      &.taobao { color: #ff6a00; border: 1px solid rgba(255, 106, 0, 0.5); background: rgba(255, 106, 0, 0.1); }
+      &.p1688 { color: #f97316; border: 1px solid rgba(249, 115, 22, 0.5); background: rgba(249, 115, 22, 0.1); }
+    }
+  }
+
+  .mat-tip { display: block; font-size: 20rpx; color: #94a3b8; margin-top: 10rpx; line-height: 1.5; }
+}
+
+/* 单课题模式：一键回到全部课题的总清单 */
+.proc-all-link {
+  display: block;
+  text-align: center;
+  font-size: 24rpx;
+  color: #22d3ee;
+  padding: 22rpx;
+  margin: 8rpx 0 20rpx;
+  border: 1px dashed rgba(34, 211, 238, .45);
+  border-radius: 14rpx;
+}
+
+.mat-link {
+  display: block;
+  font-size: 19rpx;
+  color: #22d3ee;
+  opacity: 0.75;
+  margin-top: 8rpx;
+  word-break: break-all;
+  line-height: 1.5;
+}

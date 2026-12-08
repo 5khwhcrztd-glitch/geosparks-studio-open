@@ -1,0 +1,73 @@
+/* 专家节点页 · HUD 设计语言 */
+.exphall-container {
+  min-height: 100vh;
+  background: #04060d;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+}
+
+.hud-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20rpx 28rpx;
+  background: rgba(11, 15, 25, 0.9);
+  border-bottom: 1px solid #1e293b;
+  .hud-left { display: flex; align-items: center; gap: 12rpx; }
+  .hud-icon { font-size: 30rpx; }
+  .hud-mod { font-size: 24rpx; font-weight: 800; color: #67e8f9; letter-spacing: 0.08em; }
+  .hall-note { font-size: 20rpx; color: #34d399; }
+}
+
+.hall-scroll { flex: 1; height: 0; }
+.content-wrapper { padding: 24rpx; }
+
+.hall-hero {
+  padding-bottom: 20rpx;
+  .hall-title { display: block; font-size: 40rpx; font-weight: 900; color: #ffffff; }
+  .hall-sub { display: block; font-size: 22rpx; color: #94a3b8; margin-top: 8rpx; line-height: 1.5; }
+}
+
+.hall-empty { padding: 80rpx 0; text-align: center;
+  .hall-empty-txt { font-size: 24rpx; color: #64748b; }
+}
+
+.expert-card {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+
+  &.accent-amber { border-left: 3px solid #fbbf24; }
+  &.accent-cyan { border-left: 3px solid #22d3ee; }
+}
+
+.expert-head {
+  display: flex; align-items: center; gap: 16rpx;
+  .expert-avatar { font-size: 56rpx; }
+  .expert-name { display: block; font-size: 28rpx; font-weight: 800; color: #ffffff; }
+  .expert-type { display: block; font-size: 20rpx; color: #67e8f9; margin-top: 4rpx; }
+}
+
+.expert-desc { display: block; font-size: 22rpx; color: #94a3b8; line-height: 1.55; margin-top: 14rpx; }
+
+.svc-row {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 18rpx; padding: 16rpx;
+  background: #101828; border: 1px solid #1e293b; border-radius: 12rpx;
+
+  .svc-info { flex: 1; margin-right: 12rpx; }
+  .svc-label { display: block; font-size: 23rpx; font-weight: 700; color: #e2e8f0; }
+  .svc-price { display: block; font-size: 26rpx; font-weight: 900; color: #34d399; margin-top: 4rpx; }
+
+  .svc-btn {
+    font-size: 22rpx; font-weight: 800; color: #05202a;
+    background: #22d3ee; border-radius: 24rpx; padding: 12rpx 26rpx;
+    &.busy { opacity: 0.5; }
+    &:active { opacity: 0.8; }
+  }
+}
+
+.hall-footnote { padding: 24rpx 0 60rpx;
+  .footnote-txt { font-size: 20rpx; color: #475569; line-height: 1.6; }
+}

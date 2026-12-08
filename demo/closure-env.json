@@ -1,0 +1,29 @@
+{
+  "_warning": "仅供 npm run preflight:demo 与 npm run verify:all 做「链路验证」使用。所有值都是格式合法的虚拟凭证，绝不是上线凭证；release 档预检会硬拦其中的演示主体与演示域名。",
+  "profile": "demo",
+  "purpose": "给合伙人展示：在运营方真值到位之前，整条工程链路、构建、产物与预检都能自洽跑通。",
+  "env": {
+    "NODE_ENV": "production",
+    "ALLOW_DEV_TOOLS": "0",
+    "ALLOW_MOCK_PAY": "0",
+    "UGC_ENABLED": "0",
+    "CONTENT_SECURITY": "1",
+    "SESSION_SECRET": "demo-only-not-a-real-secret-0000000000000000",
+    "EXPERT_SECRET": "demo-only-not-a-real-secret-1111111111111111",
+    "MEDIA_SIGN_SECRET": "demo-only-not-a-real-secret-2222222222222222",
+    "WX_APPID": "wxa1b2c3d4e5f60718",
+    "WX_SECRET": "demo-only-not-a-real-wx-secret-3333333333333333",
+    "PUBLIC_BASE_URL": "https://api.yanji-closure.cn",
+    "API_BASE_URL": "https://api.yanji-closure.cn/api",
+    "LEGAL_OPERATOR_NAME": "研迹（链路验证演示主体）",
+    "LEGAL_OPERATOR_EMAIL": "closure-demo@yanji-closure.cn",
+    "LEGAL_OPERATOR_ADDRESS": "链路验证环境 · 非注册地址",
+    "LEGAL_OPERATOR_MINOR_CONTACT": "演示未成年人信息保护负责人 <closure-demo@yanji-closure.cn>"
+  },
+  "intentionallyOmitted": [
+    { "key": "WX_MCH_ID / WX_API_V3_KEY / WX_MCH_SERIAL_NO / WX_MCH_PRIVATE_KEY_PATH / WX_NOTIFY_URL", "effect": "预检列警告（不阻断）；未补齐时下单接口返回 501，不假装支付成功" },
+    { "key": "PDF_FONT_PATH", "effect": "预检列警告（不阻断）；中文 PDF 回退英文版式，绝不嵌入系统商业字体" },
+    { "key": "TSA_ENDPOINT / TSA_API_KEY", "effect": "U3：不自建链、不写卖点；如需外部可信时间戳按条外购，本演示不接" }
+  ],
+  "pendingReplacement": "见 demo/closure-fixture.json 的 pendingReplacement（8 类真值，需运营方本人确认）"
+}

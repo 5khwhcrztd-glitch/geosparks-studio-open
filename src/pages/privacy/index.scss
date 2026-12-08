@@ -1,0 +1,247 @@
+/* ==========================================================================
+   研迹 · 隐私政策 / 用户协议
+
+   这是审核和监护人都会逐字读的页面，排版优先级高于视觉花哨：
+   · 深空底色沿用 #04070F，但正文用 #dbe9f7 而不是纯白，长文不易晕；
+   · 行高 1.75、段间距 20rpx，手机竖屏连续读 10 屏也不挤；
+   · 表格改成「卡片 + 键值对」，4 列在 750rpx 宽度下会挤成一团。
+   ========================================================================== */
+
+.legal {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #04070F;
+  color: #dbe9f7;
+}
+
+/* ---- 顶部切换 ---- */
+.tabs {
+  display: flex;
+  flex-shrink: 0;
+  border-bottom: 1rpx solid rgba(120, 170, 220, 0.18);
+  background-color: #060b15;
+}
+
+.tab {
+  flex: 1;
+  padding: 26rpx 0;
+  text-align: center;
+  position: relative;
+
+  .tab-txt {
+    font-size: 28rpx;
+    color: #7f97ad;
+    letter-spacing: 1rpx;
+  }
+
+  &.on .tab-txt {
+    color: #6fd3ff;
+    font-weight: 600;
+  }
+
+  &.on::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 90rpx;
+    height: 4rpx;
+    margin-left: -45rpx;
+    border-radius: 4rpx;
+    background: linear-gradient(90deg, rgba(111, 211, 255, 0), #6fd3ff, rgba(111, 211, 255, 0));
+  }
+}
+
+/* ---- 正文滚动区 ---- */
+.body {
+  flex: 1;
+  min-height: 0;
+}
+
+.inner {
+  padding: 30rpx 34rpx 80rpx;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 22rpx;
+  margin-bottom: 26rpx;
+  border-bottom: 1rpx dashed rgba(120, 170, 220, 0.2);
+
+  .meta-txt {
+    font-size: 22rpx;
+    color: #6b8299;
+    line-height: 1.9;
+  }
+}
+
+.notice {
+  padding: 22rpx 24rpx;
+  margin-bottom: 30rpx;
+  border-radius: 14rpx;
+  border-left: 6rpx solid #f0b429;
+  background-color: rgba(240, 180, 41, 0.08);
+
+  .notice-txt {
+    font-size: 24rpx;
+    line-height: 1.8;
+    color: #e7d3a5;
+  }
+}
+
+/* ---- 章节 ---- */
+.sec {
+  margin-bottom: 34rpx;
+}
+
+.sec-h {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #9fdcff;
+  margin-bottom: 14rpx;
+  line-height: 1.6;
+}
+
+.sec-p {
+  display: block;
+  font-size: 26rpx;
+  line-height: 1.78;
+  color: #d3e2f0;
+  margin-bottom: 12rpx;
+}
+
+.bullets {
+  margin-top: 6rpx;
+}
+
+.bullet-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 10rpx;
+
+  .bullet-dot {
+    width: 26rpx;
+    flex-shrink: 0;
+    font-size: 26rpx;
+    line-height: 1.78;
+    color: #4f9fd0;
+  }
+
+  .bullet-txt {
+    flex: 1;
+    font-size: 26rpx;
+    line-height: 1.78;
+    color: #d3e2f0;
+  }
+}
+
+/* ---- 表格：卡片 + 键值对 ---- */
+.tbl {
+  margin-top: 10rpx;
+}
+
+.tbl-card {
+  padding: 20rpx 22rpx;
+  margin-bottom: 14rpx;
+  border-radius: 14rpx;
+  background-color: rgba(18, 32, 52, 0.72);
+  border: 1rpx solid rgba(90, 150, 200, 0.16);
+}
+
+.tbl-line {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 8rpx;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  .tbl-k {
+    width: 150rpx;
+    flex-shrink: 0;
+    font-size: 22rpx;
+    line-height: 1.75;
+    color: #6b8299;
+  }
+
+  .tbl-v {
+    flex: 1;
+    font-size: 24rpx;
+    line-height: 1.75;
+    color: #cfdfee;
+  }
+}
+
+/* ---- 微信侧协议入口 ---- */
+.wx-block {
+  margin-top: 18rpx;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  background-color: rgba(20, 40, 62, 0.6);
+  border: 1rpx solid rgba(90, 150, 200, 0.2);
+
+  .wx-h {
+    display: block;
+    font-size: 26rpx;
+    font-weight: 600;
+    color: #9fdcff;
+    margin-bottom: 10rpx;
+  }
+
+  .wx-p {
+    display: block;
+    font-size: 23rpx;
+    line-height: 1.75;
+    color: #93a8bc;
+    margin-bottom: 18rpx;
+  }
+
+  .wx-btn {
+    margin: 0;
+    padding: 0;
+    height: 76rpx;
+    line-height: 76rpx;
+    font-size: 25rpx;
+    color: #0a1522;
+    border-radius: 38rpx;
+    background: linear-gradient(135deg, #6fd3ff, #3fa9e0);
+
+    &::after {
+      border: none;
+    }
+  }
+}
+
+/* ---- 页脚 ---- */
+.foot {
+  margin-top: 44rpx;
+  padding-top: 26rpx;
+  border-top: 1rpx dashed rgba(120, 170, 220, 0.2);
+
+  .foot-p {
+    display: block;
+    font-size: 23rpx;
+    line-height: 1.8;
+    color: #6b8299;
+    margin-bottom: 24rpx;
+  }
+
+  .back-btn {
+    margin: 0;
+    height: 80rpx;
+    line-height: 80rpx;
+    font-size: 26rpx;
+    color: #cfe6f7;
+    border-radius: 40rpx;
+    background-color: rgba(30, 52, 78, 0.8);
+    border: 1rpx solid rgba(110, 170, 220, 0.28);
+
+    &::after {
+      border: none;
+    }
+  }
+}

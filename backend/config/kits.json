@@ -1,0 +1,261 @@
+{
+  "schema": "yanji.kits/1",
+  "updatedAt": "2026-11-08",
+  "note": "课题 id → 交付物（造物盒 / 算力包 / 调查工具包）。订单建单时取 sku 快照写入 orders.sku，因此这里改 sku 不影响历史订单；status=pending 表示供应商目录尚未登记，真实对接前必须完成登记。",
+  "vendors": {
+    "VENDOR-A-1688": "算力与软件服务类（云主机 / API 额度 / 软件授权）",
+    "VENDOR-B-1688": "实验耗材与传感器类",
+    "VENDOR-C-1688": "套件集成与机械件类",
+    "VENDOR-D-1688": "影像与光学器件类"
+  },
+  "kits": {
+    "TOPIC-001": {
+      "name": "具身智能巡检机器人造物盒",
+      "sku": "SKU-ROBOT-01",
+      "vendor": "VENDOR-C-1688",
+      "kind": "kit",
+      "status": "active"
+    },
+    "TOPIC-002": {
+      "name": "滑坡风险评估传感器造物盒",
+      "sku": "SKU-GEO-02",
+      "vendor": "VENDOR-B-1688",
+      "kind": "kit",
+      "status": "active"
+    },
+    "TOPIC-003": {
+      "name": "碳足迹评估算力包（零硬件）",
+      "sku": "SKU-CARBON-03",
+      "vendor": "VENDOR-A-1688",
+      "kind": "compute",
+      "status": "pending",
+      "legacySku": "SKU-MICRO-03"
+    },
+    "TOPIC-004": {
+      "name": "气象数据误差评估算力包（零硬件）",
+      "sku": "SKU-WEATHER-04",
+      "vendor": "VENDOR-A-1688",
+      "kind": "compute",
+      "status": "active"
+    },
+    "TOPIC-005": {
+      "name": "微塑料图像识别造物盒",
+      "sku": "SKU-MICRO-05",
+      "vendor": "VENDOR-D-1688",
+      "kind": "kit",
+      "status": "active"
+    },
+    "TOPIC-006": {
+      "name": "视觉分类模型训练算力包（零硬件）",
+      "sku": "SKU-VISLLM-06",
+      "vendor": "VENDOR-A-1688",
+      "kind": "compute",
+      "status": "pending",
+      "legacySku": "SKU-CARBON-06"
+    },
+    "TOPIC-007": {
+      "name": "避障仿真验证包（零硬件，实车可选）",
+      "sku": "SKU-AVOID-07",
+      "vendor": "VENDOR-C-1688",
+      "kind": "compute",
+      "status": "pending",
+      "legacySku": "SKU-HUMAN-07"
+    },
+    "TOPIC-008": {
+      "name": "生物信息计算套件",
+      "sku": "SKU-BIO-08",
+      "vendor": "VENDOR-A-1688",
+      "kind": "kit",
+      "status": "active"
+    },
+    "TOPIC-009": {
+      "name": "种子胁迫实验造物盒",
+      "sku": "SKU-SEED-09",
+      "vendor": "VENDOR-B-1688",
+      "kind": "kit",
+      "status": "active"
+    },
+    "TOPIC-010": {
+      "name": "声波生长实验造物盒",
+      "sku": "SKU-SOUND-10",
+      "vendor": "VENDOR-B-1688",
+      "kind": "kit",
+      "status": "active"
+    },
+    "TOPIC-011": {
+      "name": "土壤改良实验造物盒",
+      "sku": "SKU-SOIL-11",
+      "vendor": "VENDOR-B-1688",
+      "kind": "kit",
+      "status": "active"
+    },
+    "TOPIC-012": {
+      "name": "家庭堆肥实验造物盒",
+      "sku": "SKU-COMPOST-12",
+      "vendor": "VENDOR-B-1688",
+      "kind": "kit",
+      "status": "active"
+    },
+    "TOPIC-013": {
+      "name": "化感作用实验造物盒",
+      "sku": "SKU-ALLELO-13",
+      "vendor": "VENDOR-B-1688",
+      "kind": "kit",
+      "status": "active"
+    },
+    "TOPIC-014": {
+      "name": "落叶分解实验造物盒",
+      "sku": "SKU-LITTER-14",
+      "vendor": "VENDOR-B-1688",
+      "kind": "kit",
+      "status": "active"
+    },
+    "TOPIC-015": {
+      "name": "土壤呼吸测量造物盒",
+      "sku": "SKU-RESP-15",
+      "vendor": "VENDOR-C-1688",
+      "kind": "kit",
+      "status": "active"
+    },
+    "TOPIC-016": {
+      "name": "地膜对照实验造物盒",
+      "sku": "SKU-MULCH-16",
+      "vendor": "VENDOR-C-1688",
+      "kind": "kit",
+      "status": "active"
+    },
+    "TOPIC-017": {
+      "name": "干旱胁迫实验造物盒",
+      "sku": "SKU-DROUGHT-17",
+      "vendor": "VENDOR-C-1688",
+      "kind": "kit",
+      "status": "active"
+    },
+    "TOPIC-018": {
+      "name": "厨余集气实验造物盒",
+      "sku": "SKU-GAS-18",
+      "vendor": "VENDOR-C-1688",
+      "kind": "kit",
+      "status": "active"
+    },
+    "TOPIC-019": {
+      "name": "雨水微塑料采样造物盒",
+      "sku": "SKU-RUNOFF-19",
+      "vendor": "VENDOR-B-1688",
+      "kind": "kit",
+      "status": "active"
+    },
+    "TOPIC-020": {
+      "name": "城市土壤采样造物盒",
+      "sku": "SKU-URBAN-20",
+      "vendor": "VENDOR-C-1688",
+      "kind": "kit",
+      "status": "active"
+    },
+    "TOPIC-021": {
+      "name": "树木测量工具包",
+      "sku": "SKU-TREE-21",
+      "vendor": "VENDOR-C-1688",
+      "kind": "tool",
+      "status": "active"
+    },
+    "TOPIC-022": {
+      "name": "社科调查方法包（零硬件）",
+      "sku": "SKU-SOCIAL-22",
+      "vendor": "VENDOR-A-1688",
+      "kind": "compute",
+      "status": "active"
+    },
+    "TOPIC-023": {
+      "name": "数据科学云端算力包",
+      "sku": "SKU-WIND-23",
+      "vendor": "VENDOR-A-1688",
+      "kind": "compute",
+      "status": "active"
+    },
+    "TOPIC-024": {
+      "name": "GIS 内涝分析套件",
+      "sku": "SKU-FLOOD-24",
+      "vendor": "VENDOR-A-1688",
+      "kind": "kit",
+      "status": "active"
+    },
+    "TOPIC-025": {
+      "name": "强化学习云端算力包",
+      "sku": "SKU-RL-25",
+      "vendor": "VENDOR-A-1688",
+      "kind": "compute",
+      "status": "active"
+    },
+    "TOPIC-026": {
+      "name": "AI 视觉训练算力包",
+      "sku": "SKU-AIPLANT-26",
+      "vendor": "VENDOR-A-1688",
+      "kind": "compute",
+      "status": "active"
+    },
+    "TOPIC-027": {
+      "name": "人文田野调查包",
+      "sku": "SKU-CANAL-27",
+      "vendor": "VENDOR-B-1688",
+      "kind": "tool",
+      "status": "active"
+    },
+    "TOPIC-028": {
+      "name": "街区测绘调查包",
+      "sku": "SKU-HERITAGE-28",
+      "vendor": "VENDOR-B-1688",
+      "kind": "tool",
+      "status": "active"
+    },
+    "TOPIC-E01": {
+      "name": "阳台环境观测造物盒（ESP32）",
+      "sku": "SKU-ENV-01",
+      "vendor": "VENDOR-B-1688",
+      "kind": "kit",
+      "status": "pending"
+    },
+    "TOPIC-E02": {
+      "name": "室内 CO₂ 监测造物盒",
+      "sku": "SKU-CO2-02",
+      "vendor": "VENDOR-B-1688",
+      "kind": "kit",
+      "status": "pending"
+    },
+    "TOPIC-E03": {
+      "name": "土壤湿度控制造物盒",
+      "sku": "SKU-SOILW-03",
+      "vendor": "VENDOR-B-1688",
+      "kind": "kit",
+      "status": "pending"
+    },
+    "TOPIC-E04": {
+      "name": "声环境采样造物盒",
+      "sku": "SKU-NOISE-04",
+      "vendor": "VENDOR-C-1688",
+      "kind": "kit",
+      "status": "pending"
+    },
+    "TOPIC-E05": {
+      "name": "待机功率测量包",
+      "sku": "SKU-PLUG-05",
+      "vendor": "VENDOR-D-1688",
+      "kind": "kit",
+      "status": "pending"
+    },
+    "TOPIC-A01": {
+      "name": "本地小模型算力包（零硬件）",
+      "sku": "SKU-LLM-06",
+      "vendor": "VENDOR-A-1688",
+      "kind": "compute",
+      "status": "pending"
+    },
+    "TOPIC-A02": {
+      "name": "AI 图像盲测算力包（零硬件）",
+      "sku": "SKU-AIIMG-07",
+      "vendor": "VENDOR-A-1688",
+      "kind": "compute",
+      "status": "pending"
+    }
+  }
+}

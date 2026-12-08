@@ -1,0 +1,27 @@
+/* ==========================================================================
+   研迹 · 启动封面（整页视觉稿版，2026-11-08 晚定稿）
+
+   整屏只用一张封面图，mode=aspectFill 等比铺满；封面 880×1920（≈0.458），
+   与主流手机 390×844（≈0.462）几乎同比例，裁切量极小。
+   小程序端 WXSS 的 background-image 不支持本地路径，必须用 <image> 承载。
+   旧版（旋涡星系 + 字标 + 银河动效）已留档 design-backup/。
+   ========================================================================== */
+
+.splash {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 100vh;
+  overflow: hidden;
+  /* 封面图底色，图片加载前不闪白 */
+  background-color: #0a1120;
+  box-sizing: border-box;
+}
+
+.sp-cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
